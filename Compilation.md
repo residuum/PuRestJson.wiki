@@ -40,7 +40,6 @@ If you are on a Debian-based system, you can run `equivs-build debian/control` t
 ###ad 1:
 The linker needs the compiled version of Pd in the folder %Sources%/pd/bin. Copy the file pd.dll from your compiled version into the folder.
 
-###ad2:
 ###ad 2:
 You should have a directory layout like (only the relevant parts are shown):
 
