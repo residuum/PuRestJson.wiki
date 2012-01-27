@@ -59,9 +59,9 @@ You should have a directory layout like (only the relevant parts are shown):
 You need to install MinGW on your computer. Follow the instructions on http://puredata.info/docs/developer/WindowsMinGW leaving out Cygwin. If you do not plan to compile Pd-extended, you may stop after following the instructions for "MinGW extras".
 
 Additional packages to install:
-pthreads-w32, from the commandline via `mingw-get install pthreads-w32`.
-libcurl, from http://curl.haxx.se/download.html#Win32 Choose Win32 generic, libcurl
-json-c, from http://blog.stranadurakov.com/projects/mingw-libraries/ 
+* pthreads-w32, from the commandline via `mingw-get install pthreads-w32`.
+* libcurl, from http://curl.haxx.se/download.html#Win32 Choose Win32 generic, libcurl
+* json-c, from http://blog.stranadurakov.com/projects/mingw-libraries/ 
 
 Extract the latter zip files and put the contents in the correct MinGW folders.
 
