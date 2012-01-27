@@ -69,7 +69,7 @@ Additional packages to install:
 Extract the latter zip files and put the contents in the correct MinGW folders.
 
 ###ad 4:
-If you encounter an error with two definition of boolean, delete the line `#define boolean int` from the file %MinGW%/include/json/json_object.h.
+If you encounter an error with two definition of boolean, delete the line `typedef int boolean;` from the file %MinGW%/include/json/json_object.h.
 
 ## Compilation on Mac OS X
 
