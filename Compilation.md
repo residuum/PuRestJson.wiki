@@ -6,7 +6,7 @@ Where the steps need to be explained in detail for each platforms, see the secti
 
 1. Download the sources of Pd-extended from http://puredata.info/community/projects/software/pd-extended and extract the sources.
 
-2. Create a subfolder in the extracted source Pd-0.42.5-extended/externals with the name purest_json and gut the sources of purest_json in there.
+2. Create a subfolder in the extracted source Pd-0.42.5-extended/externals with the name purest_json and put the sources of purest_json in there.
 
 3. Make sure to have the header files for libcurl and json-c installed. 
 
