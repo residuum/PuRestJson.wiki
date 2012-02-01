@@ -1,4 +1,4 @@
-# Basic Compilation steps
+# Compilation instructions
 The library uses the template for Pd-extended. Drop the library in a new folder "purest_json" in the "external" path of the Pd-extended source code and run make in the folder. libcurl and json-c is needed.
 
 ## The Basic Steps
@@ -8,6 +8,18 @@ Where the steps need to be explained in detail for each platforms, see the secti
 
 2. Create a subfolder in the extracted source Pd-0.42.5-extended/externals with the name purest_json and put the sources of purest_json in there.
 
+You should have a directory layout like (only the relevant parts are shown):
+    pd-extended
+    |
+    |-pd
+    |  |-src
+    |      |
+    |      |-m_pd.h
+    |
+    |-externals
+         |
+         |-purest_json
+
 3. Make sure to have the header files for libcurl and json-c installed. 
 
 4. Now run `make` inside the folder Pd-0.42.5-extended/externals/purest_json/ and you should get a file purest_json.EXT, where EXT is the library file extension for your platform (dll, pd_darwin, pd_linux). The help patchesare the *.pd files in the root folder.
@@ -15,19 +27,6 @@ Where the steps need to be explained in detail for each platforms, see the secti
 5. Some example patches are in the examples folder.
 
 ## Compilation on Linux systems
-
-###ad 2:
-You should have a directory layout like (only the relevant parts are shown):
-
-    pd-extended
-    |
-    |-pd
-    |  |-src
-    |
-    |-externals
-         |
-         |-purest_json
-
 ###ad 3: 
 You need a compiler, make and the libraries, e.g. on a Debian-based system, you can install these with
 `apt-get install build-essentials libjson0-dev libcurl4-openssl-dev`
@@ -47,6 +46,8 @@ You should have a directory layout like (only the relevant parts are shown):
     |
     |-pd
     |  |-src
+    |  |   |
+    |  |   |-m_pd.h
     |  |
     |  |-bin
     |      |-pd.dll
