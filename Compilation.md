@@ -9,6 +9,7 @@ Where the steps need to be explained in detail for each platforms, see the secti
 2. Create a subfolder in the extracted source Pd-0.42.5-extended/externals with the name purest_json and put the sources of purest_json in there.
 
 You should have a directory layout like (only the relevant parts are shown):
+
     pd-extended
     |
     |-pd
@@ -30,9 +31,6 @@ You should have a directory layout like (only the relevant parts are shown):
 ###ad 3: 
 You need a compiler, make and the libraries, e.g. on a Debian-based system, you can install these with
 `apt-get install build-essentials libjson0-dev libcurl4-openssl-dev`
-
-###ad 4: 
-If you are on a Debian-based system, you can run `equivs-build debian/control` to create a .deb package for the use with Pd-vanilla (package `puredata`). Edit the file debian/control to match your architecture. You can also change the install paths from /usr/lib/puredata to /usr/lib/pd for use of the package with Pd-extended packages.
 
 ## Compilation on Windows systems with MinGW
 
@@ -77,5 +75,25 @@ If you encounter an error with two definition of boolean, delete the line `typed
 (TODO)
 
 ## Cross-compilation for MinGW on Linux
+Cross compiling for Windows on Linux is possible with the MinGW cross-compilation environment.
 
-(TODO, working on it)
+###ad 1:
+You will need a copy of `pd.dll` for the linker. 
+
+###ad 2: 
+Your directory layout should be the same as for compilation with MinGW on Windows natively.
+
+###ad 3:
+You need a cross compiling environment from http://mingw-cross-env.nongnu.org/
+
+The stable version download will not do, as it does not include json-c. Checkout the development branch with mercurial: `hg clone http://hg.savannah.nongnu.org/hgweb/mingw-cross-env` somewhere, e.g. to `/opt/mingw-cross-env`
+
+Change to the directory and build the environment including the needed libraries with `make pthreads curl json-c`.
+
+###ad 4:
+You must tell make to build for MinGW, the paths to the cross compilation environment and what the prefixes via
+
+    make UNAME=MINGW CROSS=i686-pc-mingw32 CROSS_PATH=/opt/mingw-cross-env/usr
+
+substituting the values for `CROSS` and `CROSS_PATH` accordingly.
+
