@@ -70,6 +70,8 @@ Extract the latter zip files and put the contents in the correct MinGW folders.
 ###ad 4:
 If you encounter an error with two definition of boolean, delete the line `typedef int boolean;` from the file %MinGW%/include/json/json_object.h.
 
+While your Pd version does not include this patch (http://sourceforge.net/tracker/?func=detail&atid=478072&aid=3485016&group_id=55736) you need to build a single dll library via `make purest_json`.
+
 ## Compilation on Mac OS X
 
 (TODO)
