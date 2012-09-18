@@ -1,38 +1,20 @@
 # Compilation instructions
-The library uses the template for Pd-extended. Drop the library in a new folder "purest_json" in the "external" path of the Pd-extended source code and run make in the folder. libcurl and json-c is needed.
 
-## The Basic Steps
-Where the steps need to be explained in detail for each platforms, see the sections for it below.
+Compilation should be working on Linux, Windows with MinGW and Mac OS X. You will need header files of Puredata, as well as [libcurl](http://curl.haxx.se/) and [json-c](https://github.com/json-c/json-c).
 
-1. Download the sources of Pd-extended from http://puredata.info/community/projects/software/pd-extended and extract the sources.
+## Linux
+You need build-essentials, header files for puredata, libjson0, libcurl4. If you have Debian or a derivative (e.g. Ubuntu, Linux Mint), you can install the build utils and needed headers with `apt-get install build-essentials puredata-dev libjson0-dev libcurl4-openssl-dev`. If you are not root, prefix the command with `sudo`.
 
-2. Create a subfolder in the extracted source Pd-0.42.5-extended/externals with the name purest_json and put the sources of purest_json in there.
+Drop the sources in a directory and run `make`. You will get files with a suffix of pd_linux for each object (json-decode, json-encode, rest-json) and a shared file libpurest_json.so. These are needed to use the library.
 
-You should have a directory layout like (only the relevant parts are shown):
+### Optional on Debian Based Distributions
+Install the package devscript with `apt-get install devscript`.
 
-    pd-extended
-    |
-    |-pd
-    |  |-src
-    |      |
-    |      |-m_pd.h
-    |
-    |-externals
-         |
-         |-purest_json
+Remove the file embed-MacOSX-dependencies.sh.
 
-3. Make sure to have the header files for libcurl and json-c installed. 
+Run `make dpkg-deb`, you will get a deb file in the parent folder. Install this file with `dpkg -i pd-purest-json_0.7.1_i386.deb` (or whatever your file is called).
 
-4. Now run `make` inside the folder Pd-0.42.5-extended/externals/purest_json/ and you should get a file purest_json.EXT, where EXT is the library file extension for your platform (dll, pd_darwin, pd_linux). The help patchesare the *.pd files in the root folder.
-
-5. Some example patches are in the examples folder.
-
-## Compilation on Linux systems
-###ad 3: 
-You need a compiler, make and the libraries, e.g. on a Debian-based system, you can install these with
-`apt-get install build-essentials libjson0-dev libcurl4-openssl-dev`
-
-## Compilation on Windows systems with MinGW
+## Building the package on MinGW (UPDATE NEEDED)
 
 ###ad 1:
 The linker needs the compiled version of Pd in the folder %Sources%/pd/bin. Copy the file pd.dll from your compiled version into the folder.
@@ -77,25 +59,4 @@ While your Pd version does not include this patch (http://sourceforge.net/tracke
 (TODO)
 
 ## Cross-compilation for MinGW on Linux
-Cross compiling for Windows on Linux is possible with the MinGW cross-compilation environment.
-
-###ad 1:
-You will need a copy of `pd.dll` for the linker. 
-
-###ad 2: 
-Your directory layout should be the same as for compilation with MinGW on Windows natively.
-
-###ad 3:
-You need a cross compiling environment from http://mingw-cross-env.nongnu.org/
-
-The stable version download will not do, as it does not include json-c. Checkout the development branch with mercurial: `hg clone http://hg.savannah.nongnu.org/hgweb/mingw-cross-env` somewhere, e.g. to `/opt/mingw-cross-env`
-
-Change to the directory and build the environment including the needed libraries with `make pthreads curl json-c`.
-
-###ad 4:
-You must tell make to build for MinGW, the paths to the cross compilation environment and what the prefixes via
-
-    make UNAME=MINGW CROSS=i686-pc-mingw32 CROSS_PATH=/opt/mingw-cross-env/usr
-
-substituting the values for `CROSS` and `CROSS_PATH` accordingly.
-
+Working on it.
