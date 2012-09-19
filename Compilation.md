@@ -33,7 +33,11 @@ Navigate to the folder of purest_json in MinGW Shell and run `make`. You will ge
 To use the library, you will also need the dll from the libcurl download, and rename libcurl.dll to libcurl-4.dll. This will not run on current releases (Pd-extended 0.42 or Pd vanilla 0.43), only on [Pd-extended 0.43 auto-builds](http://blinky.at.or.at:8888/auto-build/).
 
 ## Compilation on Mac OS X
-I do not have a Mac available, but you will need to install json-c and libcurl3-ssl (?) via Fink. Run `make` in the purest_json folder and `./embed-MacOSX-dependencies.sh` to embed the dependencies.
+I do not have a Mac available, but you will need to install [json-c](http://pdb.finkproject.org/pdb/package.php/json-c) and [libcurl4-ssl](http://pdb.finkproject.org/pdb/package.php/libcurl4) (development versions of these packages as well?) via [Fink](http://www.finkproject.org/).
+
+Run `make` in the purest_json folder.
+
+If building was finished, run `./embed-MacOSX-dependencies.sh` to embed the dependencies in the shared library.
 
 ## Cross-compilation for MinGW on Linux
 Working on it.
