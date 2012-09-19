@@ -37,7 +37,7 @@ I do not have a Mac available, but you will need to install [json-c](http://pdb.
 
 Run `make` in the purest_json folder.
 
-If building was finished, run `./embed-MacOSX-dependencies.sh` to embed the dependencies in the shared library.
+If the build succeeded, run `./embed-MacOSX-dependencies.sh` to embed the dependencies in the shared library.
 
 ## Cross-compilation for MinGW on Linux
 Working on it.
