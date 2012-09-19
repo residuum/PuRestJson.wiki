@@ -7,7 +7,7 @@ You need build-essentials, header files for puredata, libjson0, libcurl4. If you
 
 Drop the sources in a directory and run `make`. You will get files with a suffix of pd_linux for each object (json-decode.pd_linux, json-encode.pd_linux, rest-json.pd_linux) and a shared file libpurest_json.so. These are needed to use the library.
 
-### Optional on Debian Based Distributions
+### Building a deb package (Optional for Debian Based Distributions)
 Install the package devscript with `apt-get install devscript`.
 
 Remove the file embed-MacOSX-dependencies.sh.
