@@ -22,7 +22,7 @@ Install the additional packages:
 
 * libcurl, from http://curl.haxx.se/download.html#Win32 Choose Win32 generic, libcurl
 
-* json-c, from http://blog.stranadurakov.com/projects/mingw-libraries/ 
+* json-c, from http://blog.stranadurakov.com/projects/mingw-libraries/ or use the latest json-c version from github (see above) and build it yourself.
 
 Extract the latter zip files and put the contents in the correct MinGW folders.
 
@@ -39,5 +39,5 @@ Run `make` in the purest_json folder.
 
 If the build succeeded, run `./embed-MacOSX-dependencies.sh` to embed the dependencies in the shared library.
 
-## Cross-compilation for MinGW on Linux
+## Cross-compilation for Windows on Linux with MXE
 Working on it.
