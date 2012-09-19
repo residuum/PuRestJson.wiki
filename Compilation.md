@@ -2,6 +2,8 @@
 
 Compilation should be working on Linux, Windows with MinGW and Mac OS X. You will need header files of Puredata, as well as [libcurl](http://curl.haxx.se/) and [json-c](https://github.com/json-c/json-c).
 
+The package uses the [Pd library template](https://puredata.info/docs/developer/LibraryTemplate).
+
 ## Linux
 You need build-essentials, header files for puredata, libjson0, libcurl4. If you have Debian or a derivative (e.g. Ubuntu, Linux Mint), you can install the build utils and needed headers with `apt-get install build-essentials puredata-dev libjson0-dev libcurl4-openssl-dev`. If you are not root, prefix the command with `sudo`.
 
@@ -34,6 +36,8 @@ To use the library, you will also need the dll from the libcurl download, and re
 
 ## Compilation on Mac OS X
 I do not have a Mac available, but you will need to install [json-c](http://pdb.finkproject.org/pdb/package.php/json-c) and [libcurl4-ssl](http://pdb.finkproject.org/pdb/package.php/libcurl4) (development versions of these packages as well?) via [Fink](http://www.finkproject.org/).
+
+You will need to set up part of the [Pd build environment on your computer](https://puredata.info/docs/developer/MacOSXFink)
 
 Run `make` in the purest_json folder.
 
