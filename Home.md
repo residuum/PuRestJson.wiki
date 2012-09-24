@@ -6,3 +6,7 @@ of RESTful services is possible, e.g. CouchDB.
 
 The library used to be called CouchPdb, but handles all HTTP requests,
 so the name was not fitting any more.
+
+* [Compilation](https://github.com/residuum/PuRestJson/wiki/Compilation)
+* [Basic Usage](https://github.com/residuum/PuRestJson/wiki/Basic-Usage)
+* [Using Pd as Twitter Client](https://github.com/residuum/PuRestJson/wiki/Using-Pd-as-Twitter-Client)
