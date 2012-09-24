@@ -1,11 +1,11 @@
 # Compilation instructions
 
-Compilation should be working on Linux, Windows with MinGW and Mac OS X. You will need header files of Puredata, as well as [libcurl](http://curl.haxx.se/) and [json-c](https://github.com/json-c/json-c).
+Compilation should be working on Linux, Windows with MinGW and Mac OS X. You will need header files of Puredata, as well as [libcurl](http://curl.haxx.se/), [json-c](https://github.com/json-c/json-c), and [liboauth](http://liboauth.sourceforge.net/).
 
 The package uses the [Pd library template](https://puredata.info/docs/developer/LibraryTemplate).
 
 ## Linux
-You need build-essentials, header files for puredata, libjson0, libcurl4. If you have Debian or a derivative (e.g. Ubuntu, Linux Mint), you can install the build utils and needed headers with `apt-get install build-essentials puredata-dev libjson0-dev libcurl4-openssl-dev`. If you are not root, prefix the command with `sudo`.
+You need build-essentials, header files for puredata, libjson0, libcurl4. If you have Debian or a derivative (e.g. Ubuntu, Linux Mint), you can install the build utils and needed headers with `apt-get install build-essentials puredata-dev libjson0-dev libcurl4-openssl-dev liboauth-dev`. If you are not root, prefix the command with `sudo`.
 
 Drop the sources in a directory and run `make`. You will get files with a suffix of pd_linux for each object (json-decode.pd_linux, json-encode.pd_linux, rest-json.pd_linux) and a shared file libpurest_json.so. These are needed to use the library.
 
@@ -26,6 +26,8 @@ Install the additional packages:
 
 * json-c, from http://blog.stranadurakov.com/projects/mingw-libraries/ or use the latest json-c version from github (see above) and build it yourself.
 
+* (TODO: how-to use liboauth)
+
 Extract the latter zip files and put the contents in the correct MinGW folders.
 
 If you encounter an error with two definition of boolean, delete the line `typedef int boolean;` from the file %MinGW%/include/json/json_object.h.
@@ -35,7 +37,7 @@ Navigate to the folder of purest_json in MinGW Shell and run `make`. You will ge
 To use the library, you will also need the dll from the libcurl download, and rename libcurl.dll to libcurl-4.dll. This will not run on current releases (Pd-extended 0.42 or Pd vanilla 0.43), only on [Pd-extended 0.43 auto-builds](http://blinky.at.or.at:8888/auto-build/).
 
 ## Compilation on Mac OS X
-I do not have a Mac available, but you will need to install [json-c](http://pdb.finkproject.org/pdb/package.php/json-c) and [libcurl4-ssl](http://pdb.finkproject.org/pdb/package.php/libcurl4) (development versions of these packages as well?) via [Fink](http://www.finkproject.org/).
+I do not have a Mac available, but you will need to install [json-c](http://pdb.finkproject.org/pdb/package.php/json-c) and [libcurl4-ssl](http://pdb.finkproject.org/pdb/package.php/libcurl4) (TODO: development versions of these packages as well? Have not found liboauth.) via [Fink](http://www.finkproject.org/).
 
 You will need to set up part of the [Pd build environment on your computer](https://puredata.info/docs/developer/MacOSXFink)
 
