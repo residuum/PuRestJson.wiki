@@ -7,7 +7,7 @@ The package uses the [Pd library template](https://puredata.info/docs/developer/
 ## Linux
 You need build-essentials, header files for puredata, libjson0, libcurl4, liboauth. If you have Debian or a derivative (e.g. Ubuntu, Linux Mint), you can install the build utils and needed headers with `apt-get install build-essentials puredata-dev libjson0-dev libcurl4-openssl-dev liboauth-dev`. If you are not root, prefix the command with `sudo`.
 
-Drop the sources in a directory and run `make`. You will get files with a suffix of pd_linux for each object (json-decode.pd_linux, json-encode.pd_linux, rest-json.pd_linux) and a shared file libpurest_json.so. These are needed to use the library.
+Drop the sources in a directory and run `make`. You will get files with a suffix of pd_linux for each object (json-decode.pd_linux, json-encode.pd_linux, rest.pd_linux, oauth.pd_linux). These are needed to use the library.
 
 ### Building a deb package (Optional for Debian Based Distributions)
 Install the package devscript with `apt-get install devscript`.
