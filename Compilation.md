@@ -46,4 +46,21 @@ Run `make` in the purest_json folder.
 If the build succeeded, run `./embed-MacOSX-dependencies.sh` to embed the dependencies in the shared library.
 
 ## Cross-compilation for Windows on Linux with MXE
-Working on it.
+Get the development version of MXE from [their Github repository](https://github.com/mxe/mxe) and setup MXE, so that the cross compilation tools are in your PATH environmental variable.
+
+Build the required libraries by running `make curl json-c liboauth`.
+
+You will need a source of Pd, and pd.dll from a Windows version. Put them in folders with the following structure:
+
+    pd/src/(source files including m_pd.h)
+    pd/bin/pd.dll
+
+Now run `make` with some environmental variables to tell the compiler to use the cross compiler, and where to find the Pd source and pd.dll. Here is an example from my setup:
+
+    make \
+    UNAME=MINGW \
+    CROSS_PATH=/home/thomas/code/mxe/usr/ \
+    CROSS=i686-pc-mingw32 \
+    PD_PATH=/home/thomas/code/pd
+
+Good luck.
