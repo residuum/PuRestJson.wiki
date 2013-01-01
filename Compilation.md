@@ -45,10 +45,10 @@ Run `make` in the purest_json folder.
 
 If the build succeeded, run `./embed-MacOSX-dependencies.sh` to embed the dependencies in the shared library.
 
-## Cross-compilation for Windows on Linux with MXE
+## Cross-compilation for Windows on UNIX-like systems (Linux / *BSD / Mac OS X) with MXE
 Get the development version of MXE from [their Github repository](https://github.com/mxe/mxe) and setup MXE, so that the cross compilation tools are in your PATH environmental variable.
 
-Build the required libraries by running `make curl json-c liboauth`.
+Build the required libraries by running `make curl json-c liboauth pthreads`.
 
 You will need a source of Pd, and pd.dll from a Windows version. Put them in folders with the following structure:
 
