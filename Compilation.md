@@ -17,6 +17,7 @@ Remove the file embed-MacOSX-dependencies.sh.
 Run `make dpkg-deb`, you will get a deb file in the parent folder. Install this file with `dpkg -i pd-purest-json_0.7.1_i386.deb` (or whatever your file is called).
 
 ## Windows with MinGW
+_This section is outdated_
 You need to install MinGW on your computer. Follow the instructions on http://puredata.info/docs/developer/WindowsMinGW leaving out Cygwin. If you do not plan to compile Pd-extended, you may stop after following the instructions for "MinGW extras".
 
 Install the additional packages:
