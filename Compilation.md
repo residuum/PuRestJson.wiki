@@ -43,7 +43,7 @@ I do not have a Mac available, but you will need to install [json-c](http://pdb.
 
 `fink install json-c libcurl4 and libcurl4-shibs` 
 
-You also need [liboauth](http://liboauth.sourceforge.net/index.html). Download the source code, extract the  and run
+You also need [liboauth](http://liboauth.sourceforge.net/index.html). Download the source code, extract the archive (e.g. from the command line with `tar -xf liboauth-1.0.0.tar.gz`) and run
 
 `./configure`
 
