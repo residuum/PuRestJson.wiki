@@ -4,6 +4,8 @@ Compilation should be working on Linux, Windows with MinGW and Mac OS X. You wil
 
 The package uses the [Pd library template](https://puredata.info/docs/developer/LibraryTemplate).
 
+With version 0.11, json-c have changed the API, but PuREST JSON still uses the old style API. For now, get version 0.10 of json-c.
+
 ## Linux
 You need build-essentials, header files for puredata, libjson0, libcurl4, liboauth. If you have Debian or a derivative (e.g. Ubuntu, Linux Mint), you can install the build utils and needed headers with `apt-get install build-essentials puredata-dev libjson0-dev libcurl4-openssl-dev liboauth-dev`. If you are not root, prefix the command with `sudo`.
 
@@ -62,6 +64,8 @@ If the build succeeded, run `./embed-MacOSX-dependencies.sh` to embed the depend
 ## Cross-compilation for Windows on UNIX-like systems (Linux / *BSD / Mac OS X) with MXE
 Get the development version of MXE from [their Github repository](https://github.com/mxe/mxe) and setup MXE, so that the cross compilation tools are in your PATH environmental variable.
 
+As MXE has version 0.11 of json-c, this will not compile. I have [a fork of MXE that still containts json-c 0.10](https://github.com/residuum/mxe/tree/purest-json).
+
 Build the required libraries by running `make curl json-c liboauth pthreads`.
 
 You will need a source of Pd, and pd.dll from a Windows version. Put them in folders with the following structure:
@@ -78,3 +82,5 @@ Now run `make` with some environmental variables to tell the compiler to use the
     PD_PATH=/home/thomas/code/pd
 
 Good luck.
+
+On the Windows system that runs Pd, you will need SSL certificates to verify the signatures. You can  [download certificates in PEM format from cURL website](http://curl.haxx.se/docs/caextract.html). Copy the file `cacert.pem` in the same directory as rest.dll and oauth.dll, as the library expects the file to reside there.
