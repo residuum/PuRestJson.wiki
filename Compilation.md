@@ -4,7 +4,7 @@ Compilation should be working on Linux, Windows with MinGW and Mac OS X. You wil
 
 The package uses the [Pd library template](https://puredata.info/docs/developer/LibraryTemplate).
 
-With version 0.11, json-c have changed the API, but PuREST JSON still uses the old style API. For now, get version 0.10 of json-c.
+With version 0.11, json-c have changed the library path and name. The `master` branch still uses the names of versions prior to that, there is a branch `json-c-0.11`, that uses the new names. Changes from master will be merged to json-c-0.11, when a new release is tagged, so it may lag behind featurewise.
 
 ## Linux
 You need build-essentials, header files for puredata, libjson0, libcurl4, liboauth. If you have Debian or a derivative (e.g. Ubuntu, Linux Mint), you can install the build utils and needed headers with `apt-get install build-essentials puredata-dev libjson0-dev libcurl4-openssl-dev liboauth-dev`. If you are not root, prefix the command with `sudo`.
