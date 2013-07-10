@@ -64,7 +64,7 @@ If the build succeeded, run `./embed-MacOSX-dependencies.sh` to embed the depend
 ## Cross-compilation for Windows on UNIX-like systems (Linux / *BSD / Mac OS X) with MXE
 Get the development version of MXE from [their Github repository](https://github.com/mxe/mxe) and setup MXE, so that the cross compilation tools are in your PATH environmental variable.
 
-As MXE has version 0.11 of json-c, this will not compile. I have [a fork of MXE that still containts json-c 0.10](https://github.com/residuum/mxe/tree/purest-json).
+As MXE has version 0.11 of json-c, you will need to checkout the branch json-c-0.11 for compilation. I regularly merge all changes from master to this branch. If you want to use master for compilation, I have [a fork of MXE that still containts json-c 0.10](https://github.com/residuum/mxe/tree/purest-json).
 
 Build the required libraries by running `make curl json-c liboauth pthreads`.
 
