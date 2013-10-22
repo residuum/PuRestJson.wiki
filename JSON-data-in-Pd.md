@@ -17,7 +17,7 @@ To use the definitions from [json.org](http://json.org/) this leads to the follo
 </tbody>
 </table>
 
-As you can infer from the table, values of `true`, `false`, or `null` cannot be constructed by ` [json-encode]`, but can be read by the objects.
+As you can infer from the table, values of `true`, `false`, or `null` cannot be constructed by ` [json-encode]`, but can be read by the objects. A value of null yields a Pd value of an empty symbol.
 
 # `[json-decode]`
 Feeding a symbol or list to `[json-decode]` will parse the values and generate an output. If you use a list, then all elements of the list will be converted to symbols and concatenated using a space as separator, so `symbol my value` will generate the same output as `my value`.
