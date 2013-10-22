@@ -10,8 +10,8 @@ To use the definitions from [json.org](http://json.org/) this leads to the follo
 <tbody>
 <tr><td>string</td><td>symbol</td><td>"my string, containing a comma"</td><td>symbol my string\, containing a comma</td><tr>
 <tr><td>number</td><td>float</td><td>1.01</td><td>1.01</td><tr>
-<tr><td>object</td><td>symbol</td><td>{"key": "value"}</td><td>symbol {"key": "value"}</td><tr>
-<tr><td>array</td><td>symbol</td><td>[{"key": "value"}, {"other key": "other value"}]</td><td>symbol [{"key": "value"}, {"other key": "other value"}]</td><tr>
+<tr><td>object</td><td>see below</td><td>{"key": "value"}</td><td></td><tr>
+<tr><td>array</td><td>see below</td><td>[{"key": "value"}, {"other key": "other value"}]</td><td></td><tr>
 <tr><td>boolean</td><td>float</td><td>true</td><td>1</td><tr>
 <tr><td>null</td><td>symbol</td><td>null</td><td>symbol</td><tr>
 </tbody>
