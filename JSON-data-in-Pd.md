@@ -27,9 +27,35 @@ You must feed a valid one JSON object or array in a symbol or list message to `[
 (More about outputting data)
 
 # `[json-encode]`
-`[json-encode]` can hold one JSON object at a time in its memory. Therefore, if you read JSON data from a file using the `[read(` message, the file must contain exactly one JSON object. If you want to read an array, you can try to wrap the array with an object.
+
+## Reading and Writing JSON files
+`[json-encode]` can hold one JSON object at a time in its memory. Therefore, if you read JSON data from a file using the `[read(` message. The message needs exactly one additional parameter, the path to the file to read.
+
+The file must contain exactly one JSON object. If you want to read an array, you can try to wrap the array with an object. 
 
 Example:
 `[{"key": "value"}, {"another key", "another value"}]` cannot be read, but `{"wrapping": [{"key": "value"}, {"another key", "another value"}]}` can.
 
-(More about storing data)
+To write data to a file, use the `[write(` message. This message needs exactly one additional parameter, the path to the file to write the JSON object as string. It will overwrite existing content without asking for confirmation.
+
+## Storing Data with `[add(` And `[array(`
+There are two messages for adding values to the JSON object stored in `[json-encode]`, `[add(` and `[array(`. Both need at least two additional values. The first parameter must be a symbol and represents the key. As Pd currently has no way to escape whitespace, there is no simple way to generate keys with space in it, a workaround is possible using `[makefilename]` from [zexy](http://puredata.info/downloads/zexy).
+
+If the message has exactly two additional parameters, and the second parameter is a float, then the value will be stored as a number. Otherwise all additional parameters will be concatenated with a space.
+
+If the additional parameters can be converted to a JSON object, then the resulting string will be converted thusly, otherwise, a string is stored.
+
+Examples: 
+
+`[add key 1(` will store `{"key":1}`.
+
+`[add key first second third(` will store `{"key":"first second third"}`.
+
+`[add key {"first":"second third"}(` will store `{"key":{first: "second third"}}`.
+
+(differences between add and array, overwriting values with add, clearing stored objects)
+
+## Outputting and Clearing Data.
+Issuing a `[bang(` message to `[json-encode]` will output the JSON object as string on its only outlet. If no data is stored, nothing is sent to the outlet.
+
+You can clear the stored object with the `[clear(` method. 
