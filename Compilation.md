@@ -4,7 +4,7 @@ Compilation should be working on Linux, Windows with MinGW and Mac OS X. You wil
 
 The package uses the [Pd library template](https://puredata.info/docs/developer/LibraryTemplate).
 
-With version 0.11, json-c have changed the library path and name. The `master` branch still uses the names of versions prior to that, there is a branch `json-c-0.11`, that uses the new names. Changes from master will be merged into json-c-0.11, at least whenever a new release is tagged, so it may lag behind featurewise.
+With version 0.11, json-c have changed the library path and name. If your system has an older version of json-c, please use the branch `json-c-0.10` for compiling, but this branch is only updated on new releases.
 
 ## Linux
 You need build-essentials, header files for puredata, libjson0, libcurl4, liboauth. If you have Debian or a derivative (e.g. Ubuntu, Linux Mint), you can install the build utils and needed headers with `apt-get install build-essentials puredata-dev libjson0-dev libcurl4-openssl-dev liboauth-dev`. If you are not root, prefix the command with `sudo`.
@@ -41,9 +41,22 @@ Navigate to the folder of purest_json in MinGW Shell and run `make`. You will ge
 To use the library, you will also need the dll from the libcurl download, and rename libcurl.dll to libcurl-4.dll. This will not run on current releases (Pd-extended 0.42 or Pd vanilla 0.43), only on [Pd-extended 0.43 auto-builds](http://blinky.at.or.at:8888/auto-build/).
 
 ## Compilation on Mac OS X
-I do not have a Mac available, but you will need to install [json-c](http://pdb.finkproject.org/pdb/package.php/json-c), [libcurl4](http://pdb.finkproject.org/pdb/package.php/libcurl4) and [libcurl4-shibs](http://pdb.finkproject.org/pdb/package.php/libcurl4-shibs) via [Fink](http://www.finkproject.org/) by running
+I do not have a Mac available, so the following instructions may or may not be correct:
 
-`fink install json-c libcurl4 and libcurl4-shibs` 
+### Using Homebrew
+[Homebrew](http://brew.sh/) looks like the newer and recommended way to get third party libraries on Mac OS X. The dependencies should be installable by running
+
+`brew install json-c curl liboauth` 
+
+After [setting up the build environment for Pd](https://puredata.info/docs/developer), you should be able to build PuREST JSON by running `make` in the purest_json folder.
+
+If the build succeeded, run `./embed-MacOSX-dependencies.sh` to embed the dependencies in the shared library.
+
+
+### Using Fink
+You will need to install [json-c](http://pdb.finkproject.org/pdb/package.php/json-c), [libcurl4](http://pdb.finkproject.org/pdb/package.php/libcurl4) and [libcurl4-shibs](http://pdb.finkproject.org/pdb/package.php/libcurl4-shibs) via [Fink](http://www.finkproject.org/) by running
+
+`fink install json-c libcurl4 libcurl4-shibs` 
 
 You also need [liboauth](http://liboauth.sourceforge.net/index.html). Download the source code, extract the archive (e.g. from the command line with `tar -xf liboauth-1.0.0.tar.gz`) and run
 
