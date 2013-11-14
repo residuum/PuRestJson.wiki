@@ -22,4 +22,40 @@ Throughout the code, the following conventions are used. If an object has a hyph
 * Message functions: Every `[MESSAGE(` for the object has a corresponding function `<OBJECT>_<MESSAGE>`, e.g. `[cancel(` on `[oauth]` calls the function `oauth_cancel`. Exceptions to this are the HTTP request messages `[GET(`, `[POST(`, `[PUT(`, and `[DELETE(`, which all call `<OBJECT>_command`.
 
 ## Names of Static Functions
-(TODO)
+Static functions are prefixed with the name of the corresponding file without the .c extension, and an underscore. Sometimes, the object names are abbreviated:
+* `json-decode.c` => `json_dec_`
+* `json-encode.c` => `jenc_`
+* `oauth.c` => `oauth_`
+* `rest.c` => `rest_`
+* `urlparams.c` => `jurlp_`
+
+## Content of Included Files
+All .c files that do not have a matching .h file contain only static functions and are `#include`d in files defining the objects. They have the following properties:
+
+### ctw.c
+ctw is short for **c**url **t**hread **w**rapper. As the name suggests, it contain functions for using threading for making requests with libcurl. 
+
+This file is used in `[oauth]` and `[rest]`. In both objects, a `struct _ctw` is the first member, so that casting is possible. 
+
+All functions are prefixed with `ctw_`.
+
+### kvp.c
+kvp is short for **k**ey **v**alue **p**air. Two structs are defined in it `struct _kvp`, and `struct _kvp_store`. `struct _kvp` is a linked list of key value pairs, while `struct _kvp_store` also keeps track of the count of the key value pairs and includes a `t_object` for outputting data.
+
+This file is used in `[json-encode]` and `[urlparams]`. In both objects, a `struct _kvp_store` is the first member, so that casting is possible. 
+
+All functions are prefixed with `kcp_`.
+
+### string.c
+Utility functions for creating and freeing memory for `char *` and the corresponding `size_t`. 
+
+This file is used in `[json-decode]`, `[json-encode]`, `[oauth]`, `[rest]`, and `[urlparams]`.
+
+All functions are prefixed with `string_`.
+
+### strlist.c
+Utility functions for creating and freeing memory for a linked list of `char *` and the corresponding `size_t`. 
+
+This file is used in `[oauth]` and `[rest]`.
+
+All functions are prefixed with `strlist_`.
