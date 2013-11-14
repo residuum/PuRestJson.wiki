@@ -9,5 +9,6 @@ so the name was not fitting any more.
 
 * [Compilation](https://github.com/residuum/PuRestJson/wiki/Compilation)
 * [Basic Usage](https://github.com/residuum/PuRestJson/wiki/Basic-Usage)
-* [Binary Downloads](http://ix.residuum.org/pd/purest_json.html#download)
 * [Using Pd as Twitter Client](https://github.com/residuum/PuRestJson/wiki/Using-Pd-as-Twitter-Client)
+* [Contributing and Code Documentation](https://github.com/residuum/PuRestJson/wiki/Contributing-and-Code-Documentation)
+* [Binary Downloads](http://ix.residuum.org/pd/purest_json.html#download)
