@@ -11,7 +11,7 @@ If you need some help with writing externals for Pd, read the [excellent how-to 
 ### Code structure
 The whole project in written in C99. Every object and the library itself has a .c and a corresponding .h file. `purest_json.c` is only used to setup the library.
 
-Every object contains function with a structure of `<OBJECT>_<FUNCTION>`. Only necessary functions for interaction are exported, and only exported functions are declared in the .h file, all other functions are static.
+Every object contains functions with a structure of `<OBJECT>_<FUNCTION>`with the exception of setup functions. Only functions that Pd needs to call are exported, and only exported functions are declared in the .h file, all other functions are static.
 
 If objects use utility functions, then the files are included as well, and the functions are prefixed with the name of the file, e.g. `ctw.c` includes functions named `ctw_<FUNCTION>`.
 
@@ -27,7 +27,8 @@ Throughout the code, the following conventions are used. If an object has a hyph
 * Creation functions: `<OBJECT>_new`, e.g. `rest_new`.
 * Destruction functions: `<OBJECT>_free`, e.g. `rest_free`. Not every object needs to clean up on destruction, do not create this function then.
 * Generic message functions: If the function should be called based on the type of content, then the corresponding function is `<OBJECT>_<TYPE>`, e.g. `json_decode_symbol`, `json_encode_bang`.
-* Message functions: Every `[MESSAGE(` for the object has a corresponding function `<OBJECT>_<MESSAGE>`, e.g. `[cancel(` on `[oauth]` calls the function `oauth_cancel`. Exceptions to this are the HTTP request messages `[GET(`, `[POST(`, `[PUT(`, and `[DELETE(`, which all call `<OBJECT>_command`.
+* HTTP request messages `[GET(`, `[POST(`, `[PUT(`, and `[DELETE(`: `<OBJECT>_command`, e.g. `[GET(` on `[rest]` calls `rest_command`.
+* Message functions: Every `[MESSAGE(` for the object has a corresponding function `<OBJECT>_<MESSAGE>`, e.g. `[cancel(` on `[oauth]` calls the function `oauth_cancel`.
 
 ### Names of Static Functions
 Static functions are prefixed with the name of the corresponding file without the .c extension, and an underscore. Sometimes, the object names are abbreviated:
@@ -48,11 +49,11 @@ This file is used in `[oauth]` and `[rest]`. In both objects, a `struct _ctw` is
 All functions are prefixed with `ctw_`.
 
 #### kvp.c
-kvp is short for **k**ey **v**alue **p**air. Two structs are defined in it `struct _kvp`, and `struct _kvp_store`. `struct _kvp` is a linked list of key value pairs, while `struct _kvp_store` also keeps track of the count of the key value pairs and includes a `t_object` for outputting data.
+kvp is short for **k**ey **v**alue **p**air. Two structs are defined in this file, `struct _kvp`, and `struct _kvp_store`. `struct _kvp` is a linked list of key value pairs, while `struct _kvp_store` also keeps track of the count of the key value pairs and includes a `t_object` for outputting data.
 
 This file is used in `[json-encode]` and `[urlparams]`. In both objects, a `struct _kvp_store` is the first member, so that casting is possible. 
 
-All functions are prefixed with `kcp_`.
+All functions are prefixed with `kvp_`.
 
 #### string.c
 Utility functions for creating and freeing memory for `char *` and the corresponding `size_t`. 
