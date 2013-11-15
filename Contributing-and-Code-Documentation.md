@@ -1,19 +1,19 @@
 If you want to contribute to the development of the software, every help is much appreciated. 
 
-# Bugs And Wishes
+## Bugs And Wishes
 If you found any bugs in the software or would like a feature implemented, please open a new issue on [the bug tracker](https://github.com/residuum/PuRestJson/issues) or send an email to [purest-json-bugs@ix.residuum.org](mailto:purest-json-bugs@ix.residuum.org).
 
-# Delevopment
+## Delevopment
 Feel free to fork the project and submit pull requests, if you want to implement some features or fix some bugs. If possible, please open a new issue on [the bug tracker](https://github.com/residuum/PuRestJson/issues), so that noone else tries to fix or implement the same issue.
 
-## Code structure
+### Code structure
 The whole project in written in C99. Every object and the library itself has a .c and a corresponding .h file. `purest_json.c` is only used to setup the library.
 
 Every object contains function with a structure of `<OBJECT>_<FUNCTION>`. Only necessary functions for interaction are exported, and only exported functions are declared in the .h file, all other functions are static.
 
 If objects use utility functions, then the files are included as well, and the functions are prefixed with the name of the file, e.g. `ctw.c` includes functions named `ctw_<FUNCTION>`.
 
-## Names of Exported Functions
+### Names of Exported Functions
 Throughout the code, the following conventions are used. If an object has a hyphen (`-`) in its name, then this is replaced by an underscore (`_`)
 * Setup functions: `<OBJECT>_setup`, e.g. `rest_setup`. 
 * Creation functions: `<OBJECT>_new`, e.g. `rest_new`.
@@ -21,41 +21,49 @@ Throughout the code, the following conventions are used. If an object has a hyph
 * Generic message functions: If the function should be called based on the type of content, then the corresponding function is `<OBJECT>_<TYPE>`, e.g. `json_decode_symbol`, `json_encode_bang`.
 * Message functions: Every `[MESSAGE(` for the object has a corresponding function `<OBJECT>_<MESSAGE>`, e.g. `[cancel(` on `[oauth]` calls the function `oauth_cancel`. Exceptions to this are the HTTP request messages `[GET(`, `[POST(`, `[PUT(`, and `[DELETE(`, which all call `<OBJECT>_command`.
 
-## Names of Static Functions
+### Names of Static Functions
 Static functions are prefixed with the name of the corresponding file without the .c extension, and an underscore. Sometimes, the object names are abbreviated:
 * `json-decode.c` => `json_dec_`
 * `json-encode.c` => `jenc_`
 * `oauth.c` => `oauth_`
 * `rest.c` => `rest_`
-* `urlparams.c` => `jurlp_`
+* `urlparams.c` => `urlp_`
 
-## Content of Included Files
+### Content of Included Files
 All .c files that do not have a matching .h file contain only static functions and are `#include`d in files defining the objects. They have the following properties:
 
-### ctw.c
+#### ctw.c
 ctw is short for **c**url **t**hread **w**rapper. As the name suggests, it contain functions for using threading for making requests with libcurl. 
 
 This file is used in `[oauth]` and `[rest]`. In both objects, a `struct _ctw` is the first member, so that casting is possible. 
 
 All functions are prefixed with `ctw_`.
 
-### kvp.c
+#### kvp.c
 kvp is short for **k**ey **v**alue **p**air. Two structs are defined in it `struct _kvp`, and `struct _kvp_store`. `struct _kvp` is a linked list of key value pairs, while `struct _kvp_store` also keeps track of the count of the key value pairs and includes a `t_object` for outputting data.
 
 This file is used in `[json-encode]` and `[urlparams]`. In both objects, a `struct _kvp_store` is the first member, so that casting is possible. 
 
 All functions are prefixed with `kcp_`.
 
-### string.c
+#### string.c
 Utility functions for creating and freeing memory for `char *` and the corresponding `size_t`. 
 
 This file is used in `[json-decode]`, `[json-encode]`, `[oauth]`, `[rest]`, and `[urlparams]`.
 
 All functions are prefixed with `string_`.
 
-### strlist.c
+#### strlist.c
 Utility functions for creating and freeing memory for a linked list of `char *` and the corresponding `size_t`. 
 
 This file is used in `[oauth]` and `[rest]`.
 
 All functions are prefixed with `strlist_`.
+
+### Reasons for using C99
+* In older implementations `json_object_object_foreach` requires C99: https://github.com/json-c/json-c/pull/73
+* C99 forces the memory layout for using casting to structs: (§ 6.2.5, 20 of the standard)[http://www.open-std.org/jtc1/sc22/WG14/www/docs/n1256.pdf]: 
+
+> A structure type describes a sequentially allocated nonempty set of member objects
+>(and, in certain circumstances, an incomplete array), each of which has an optionally
+> speciﬁed name and possibly distinct type.
