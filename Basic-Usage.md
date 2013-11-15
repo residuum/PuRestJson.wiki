@@ -1,4 +1,4 @@
-#Querying Webservices
+## Querying Webservices
 
 You can use [rest-json] to query webservices. I will explain this querying the history of the Makefile in the repository. You will see the handling of arrays in this example.
 
@@ -32,7 +32,7 @@ Each array member is then parsed individually by [json-decode], i.e. each member
     array-done: bang
     ...
 
-# Using CouchDB
+## Using CouchDB
 
 This example will show the usage of diverse HTTP request methods, GET, PUT, and DELETE. You will also see, how you can add data to PUT requests.
 
