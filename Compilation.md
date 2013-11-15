@@ -1,5 +1,3 @@
-# Compilation instructions
-
 Compilation should be working on Linux, Windows with MinGW and Mac OS X. You will need header files of Puredata, as well as [libcurl](http://curl.haxx.se/), [json-c](https://github.com/json-c/json-c), and [liboauth](http://liboauth.sourceforge.net/).
 
 The package uses the [Pd library template](https://puredata.info/docs/developer/LibraryTemplate).
