@@ -71,7 +71,7 @@ All functions are prefixed with `strlist_`.
 
 ### Reasons for using C99
 * In older implementations `json_object_object_foreach` requires C99: https://github.com/json-c/json-c/pull/73
-* C99 forces the memory layout for using casting to structs: (§ 6.2.5, 20 of the standard)[http://www.open-std.org/jtc1/sc22/WG14/www/docs/n1256.pdf]: 
+* C99 forces the memory layout for using casting to structs: [§ 6.2.5, 20 of the standard](http://www.open-std.org/jtc1/sc22/WG14/www/docs/n1256.pdf): 
 
 > A structure type describes a sequentially allocated nonempty set of member objects
 >(and, in certain circumstances, an incomplete array), each of which has an optionally
