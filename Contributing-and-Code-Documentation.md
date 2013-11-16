@@ -80,4 +80,4 @@ All functions are prefixed with `strlist_`.
 ### Special Cases
 * `static void json_dec_output(json_object *jobj, t_outlet *data_outlet, t_outlet *done_outlet)` is declared in `json-decode.h`, because it is called recursively by other functions.
 * `static char *string_remove_backslashes(char *source_string, size_t *memsize)` in `string.c` is surrounded by a `#ifndef NO_BACKSLASHES`. This function is not needed for `[urlparams]`, and therefore this is used to not get warnings on compilation.
-* 
+* There are only a few platform specific `#define`s, those are all declared in `purest_json.h`. Currently, these only affect Windows.
