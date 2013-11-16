@@ -9,7 +9,7 @@ Feel free to fork the project and submit pull requests, if you want to implement
 If you need some help with writing externals for Pd, read the [excellent how-to on that subject](http://iem.at/pd/externals-HOWTO/).
 
 ### Code structure
-The whole project in written in C99. Every object and the library itself has a .c and a corresponding .h file. `purest_json.c` is only used to setup the library.
+The whole project in written in C99. Every object and the library itself has a .c and a corresponding .h file. `purest_json.c` is only used to setup the library. `#define`s are done only in the .h files. `purest_json.h` is `#include`d in all objects.
 
 Every object contains functions with a structure of `<OBJECT>_<FUNCTION>`with the exception of setup functions. Only functions that Pd needs to call are exported, and only exported functions are declared in the .h file, all other functions are static.
 
@@ -76,3 +76,8 @@ All functions are prefixed with `strlist_`.
 > A structure type describes a sequentially allocated nonempty set of member objects
 >(and, in certain circumstances, an incomplete array), each of which has an optionally
 > speciﬁed name and possibly distinct type.
+
+### Special Cases
+* `static void json_dec_output(json_object *jobj, t_outlet *data_outlet, t_outlet *done_outlet)` is declared in `json-decode.h`, because it is called recursively by other functions.
+* `static char *string_remove_backslashes(char *source_string, size_t *memsize)` in `string.c` is surrounded by a `#ifndef NO_BACKSLASHES`. This function is not needed for `[urlparams]`, and therefore this is used to not get warnings on compilation.
+* 
