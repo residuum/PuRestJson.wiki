@@ -15,6 +15,17 @@ Every object contains functions with a structure of `<OBJECT>_<FUNCTION>`with th
 
 If objects use utility functions, then the files are included as well, and the functions are prefixed with the name of the file, e.g. `ctw.c` includes functions named `ctw_<FUNCTION>`.
 
+### Order of Functions And Declarations in .c Files
+1. `#include`s
+2. `c_class` declaration
+3. `struct` declarations
+4. prototypes for static functions
+5. implementation of static functions
+6. setup functions
+7. functions reacting to messages
+8. constructor function
+9. destructor function
+
 ### Names of Setup Functions
 When Pd tries to load an object, it is looking for the file with the correct platform specific suffix (.pd_linux, .pd_darwin, .dll, .pd_freebsd) and the same name, e.g. to create `[json-encode]`, Pd on Windows looks for a file `json-encode.dll`.
 
@@ -31,8 +42,8 @@ Throughout the code, the following conventions are used. If an object has a hyph
 * Message functions: Every `[MESSAGE(` for the object has a corresponding function `<OBJECT>_<MESSAGE>`, e.g. `[cancel(` on `[oauth]` calls the function `oauth_cancel`.
 
 ### Names of Static Functions
-Static functions are prefixed with the name of the corresponding file without the .c extension, and an underscore. Sometimes, the object names are abbreviated:
-* `json-decode.c` => `json_dec_`
+Static functions are prefixed with the name of the corresponding file without the .c extension, and an underscore. Function prototypes are declared in .c files before implemtations. Sometimes, the object names are abbreviated:
+* `json-decode.c` => `jdec_`
 * `json-encode.c` => `jenc_`
 * `oauth.c` => `oauth_`
 * `rest.c` => `rest_`
@@ -74,10 +85,9 @@ All functions are prefixed with `strlist_`.
 * C99 forces the memory layout for using casting to structs: [§ 6.2.5, 20 of the standard](http://www.open-std.org/jtc1/sc22/WG14/www/docs/n1256.pdf): 
 
 > A structure type describes a sequentially allocated nonempty set of member objects
->(and, in certain circumstances, an incomplete array), each of which has an optionally
+> (and, in certain circumstances, an incomplete array), each of which has an optionally
 > speciﬁed name and possibly distinct type.
 
 ### Special Cases
-* `static void json_dec_output(json_object *jobj, t_outlet *data_outlet, t_outlet *done_outlet)` is declared in `json-decode.h`, because it is called recursively by other functions.
 * `static char *string_remove_backslashes(char *source_string, size_t *memsize)` in `string.c` is surrounded by a `#ifndef NO_BACKSLASHES`. This function is not needed for `[urlparams]`, and therefore this is used to not get warnings on compilation.
 * There are only a few platform specific `#define`s, those are all declared in `purest_json.h`. Currently, these only affect Windows.
