@@ -17,7 +17,7 @@ If objects use utility functions, then the files are included as well, and the f
 
 ### Order of Functions And Declarations in .c Files
 1. `#include`s
-2. `c_class` declaration
+2. `t_class` declaration
 3. `struct` declarations
 4. prototypes for static functions
 5. implementation of static functions
