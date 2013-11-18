@@ -30,7 +30,7 @@ If objects use utility functions, then the files are included as well, and the f
 When Pd tries to load an object, it is looking for the file with the correct platform specific suffix (.pd_linux, .pd_darwin, .dll, .pd_freebsd) and the same name, e.g. to create `[json-encode]`, Pd on Windows looks for a file `json-encode.dll`.
 
 In this library file, Pd looks for a setup function according, depending on the name of the object:
-* If the name contains a special character, that cannot be used in a C symbol (`-`, `~`, `.`, etc.), then this special character is converted to a hex representation using `sprintf(symname+i, "0x%02x", c);` where `c` is the special character. This resulting name is prefixed by `setup`. So the function for creating `[json-encode]` must be called `setup_json0x2dencode`.
+* If the name contains a special character, that cannot be used in a C symbol (`-`, `~`, `.`, etc.), then this special character is converted to a hex representation using `sprintf(symname+i, "0x%02x", c);` where `c` is the special character. This resulting name is prefixed by `setup_`. So the function for creating `[json-encode]` must be called `setup_json0x2dencode`.
 * If the name can be converted to a C symbol, then the setup function must be the object name suffixed with `_setup`. So the function for creating `[urlparams]` must be called `urlparams_setup`.
 
 ### Names of Other Exported Functions
