@@ -60,7 +60,7 @@ This file is used in `[oauth]` and `[rest]`. In both objects, a `struct _ctw` is
 All functions are prefixed with `ctw_`.
 
 #### kvp.c
-kvp is short for **k**ey **v**alue **p**air. Two structs are defined in this file, `struct _kvp`, and `struct _kvp_store`. `struct _kvp` is a linked list of key value pairs, while `struct _kvp_store` also keeps track of the count of the key value pairs and includes a `t_object` for outputting data.
+kvp is short for **k**ey **v**alue **p**air. Three structs are defined in this file,`struct _v`, `struct _kvp`, and `struct _kvp_store`. `struct _kvp` is a linked list of key value pairs, while `struct _kvp_store` also keeps track of the count of the key value pairs and includes a `t_object` for outputting data. `struct _v` is a value, containing a union of `t_float` and `char *`, to distinguish between numbers and strings for JSON.
 
 This file is used in `[json-encode]` and `[urlparams]`. In both objects, a `struct _kvp_store` is the first member, so that casting is possible. 
 
