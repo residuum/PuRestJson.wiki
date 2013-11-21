@@ -39,7 +39,7 @@ Navigate to the folder of purest_json in MinGW Shell and run `make`. You will ge
 To use the library, you will also need the dll from the libcurl download, and rename libcurl.dll to libcurl-4.dll. This will not run on current releases (Pd-extended 0.42 or Pd vanilla 0.43), only on [Pd-extended 0.43 auto-builds](http://blinky.at.or.at:8888/auto-build/).
 
 ## Compilation on Mac OS X
-I do not have a Mac available, so the following instructions may or may not be correct:
+I do not have a Mac available, so the following instructions are probably not entirely correct:
 
 ### Using Homebrew
 [Homebrew](http://brew.sh/) looks like the newer and recommended way to get third party libraries on Mac OS X. The dependencies should be installable by running
