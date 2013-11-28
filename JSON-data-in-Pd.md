@@ -46,6 +46,8 @@ If the message has exactly two additional parameters, and the second parameter i
 
 If the additional parameters can be converted to a JSON object, then the resulting string will be converted thusly, otherwise, a string is stored.
 
+Adding a value with an already stored key will result in overwriting the existing value.
+
 Examples: 
 - `[add key 1(` will store `{"key":1}`.
 - `[add key first second third(` will store `{"key":"first second third"}`.
