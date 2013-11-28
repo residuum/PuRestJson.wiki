@@ -53,10 +53,10 @@ Examples:
 `[array(` will add data to an array with the name of the key. The members of the array will be sorted in the specified order. If a value with the same key exists, that already exists, but was stored with `[add(`, the value will be discarded. A new `[add(` message with the same key will discard the stored array.
 
 Example:
-1. `[add id 1(` => `{"id": 1}`
-2. `[array id 2(` => `{"id": [1]}`
-3. `[array id 3(` => `{"id": [1, 2]}`
-4. `[add id 4(` => `{"id": 4}`
+1. `[add id 1(` => `{"id": 1}`.
+1. `[array id 2(` => `{"id": [1]}`.
+3. `[array id 3(` => `{"id": [1, 2]}`.
+4. `[add id 4(` => `{"id": 4}`.
 
 ### Outputting And Clearing Data
 Issuing a `[bang(` message to `[json-encode]` will output the JSON object as string on its only outlet. If no data is stored, an empty symbol is sent.
