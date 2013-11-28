@@ -58,7 +58,7 @@ Example:
 1. `[array id 3(` => `{"id": [1, 2]}`
 1. `[add id 4(` => `{"id": 4}`
 
-### Outputting and Clearing Data.
+### Outputting And Clearing Data
 Issuing a `[bang(` message to `[json-encode]` will output the JSON object as string on its only outlet. If no data is stored, an empty symbol is sent.
 
 You can clear the stored object with the `[clear(` method. 
