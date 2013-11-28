@@ -31,10 +31,11 @@ You must feed a valid one JSON object or array in a symbol or list message to `[
 ### Reading and Writing JSON files
 `[json-encode]` can hold one JSON object at a time in its memory. Therefore, if you read JSON data from a file using the `[read(` message. The message needs exactly one additional parameter, the path to the file to read.
 
-The file must contain exactly one JSON object. If you want to read an array, you can try to wrap the array with an object. 
+The file must contain exactly one JSON object. If you want to read an array, you must wrap the array in an object. 
 
 Example:
-`[{"key": "value"}, {"another key", "another value"}]` cannot be read, but `{"wrapping": [{"key": "value"}, {"another key", "another value"}]}` can.
+
+`[{"key": "value"}, {"another key": "another value"}]` cannot be read, but `{"wrapping": [{"key": "value"}, {"another key": "another value"}]}` can.
 
 To write data to a file, use the `[write(` message. This message needs exactly one additional parameter, the path to the file to write the JSON object as string. It will overwrite existing content without asking for confirmation.
 
