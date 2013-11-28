@@ -53,6 +53,7 @@ Examples:
 `[array(` will add data to an array with the name of the key. The members of the array will be sorted in the specified order. If a value with the same key exists, that already exists, but was stored with `[add(`, the value will be discarded. A new `[add(` message with the same key will discard the stored array.
 
 Example:
+
 1. `[add id 1(` => `{"id": 1}`.
 1. `[array id 2(` => `{"id": [1]}`.
 1. `[array id 3(` => `{"id": [1, 2]}`.
