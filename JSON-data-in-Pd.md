@@ -55,8 +55,8 @@ Examples:
 Example:
 
 1. `[add id 1(` => `{"id": 1}`.
-1. `[array id 2(` => `{"id": [1]}`.
-1. `[array id 3(` => `{"id": [1, 2]}`.
+1. `[array id 2(` => `{"id": [2]}`.
+1. `[array id 3(` => `{"id": [2, 3]}`.
 1. `[add id 4(` => `{"id": 4}`.
 
 ### Outputting And Clearing Data
