@@ -55,8 +55,8 @@ Examples:
 Example:
 1. `[add id 1(` => `{"id": 1}`.
 1. `[array id 2(` => `{"id": [1]}`.
-3. `[array id 3(` => `{"id": [1, 2]}`.
-4. `[add id 4(` => `{"id": 4}`.
+1. `[array id 3(` => `{"id": [1, 2]}`.
+1. `[add id 4(` => `{"id": 4}`.
 
 ### Outputting And Clearing Data
 Issuing a `[bang(` message to `[json-encode]` will output the JSON object as string on its only outlet. If no data is stored, an empty symbol is sent.
