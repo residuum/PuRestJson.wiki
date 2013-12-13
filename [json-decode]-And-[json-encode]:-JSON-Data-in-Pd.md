@@ -78,7 +78,7 @@ Output:
 ### Some hints for data processing
 - Use `list trim` from list-abs for trimming the list selector off the output and then use `[route]` for the data. If you want to create new lists, feed them into `[pack]`.
 - If you process an array of same object types, use the approach above and store the values in a FIFO buffer, e. g. `[fifop]` from zexy or `[list-fifo]` from list-abs.
-- So not expect JSON data to be ordered: `{"id": 1, "name: "my name"}` and `{"name": "my name", "id": 1}` are in fact the same object. Use `[pack]` and the `bang` from the right outlet to create your own lists.
+- Do not expect JSON data to be ordered: `{"id": 1, "name: "my name"}` and `{"name": "my name", "id": 1}` are in fact the same object. Use `[pack]` and the `bang` from the right outlet to create your own lists.
 
 ## `[json-encode]`
 
