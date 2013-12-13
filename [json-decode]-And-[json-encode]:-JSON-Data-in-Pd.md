@@ -59,9 +59,11 @@ An array generates the same output as a series of JSON objects, including `bang`
 
 JSON string:
 
-    [{"key": "value", "id": 1}, 
-    {"id": 2}, 
-    {"id": 3}]`
+    [
+      {"key": "value", "id": 1}, 
+      {"id": 2}, 
+      {"id": 3}
+    ]
 
 Output:
 
