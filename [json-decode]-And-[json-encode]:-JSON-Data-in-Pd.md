@@ -22,9 +22,61 @@ As you can infer from the table, values of `true`, `false`, or `null` cannot be 
 ## `[json-decode]`
 Feeding a symbol or list to `[json-decode]` will parse the values and generate an output. If you use a list, then all elements of the list will be converted to symbols and concatenated using a space as separator, so `symbol my value` will generate the same output as `my value`.
 
-You must feed a valid one JSON object or array in a symbol or list message to `[json-decode]`. Any other correct JSON data cannot be interpreted by the object.
+You must feed exactly one valid JSON object or array of objects as a symbol or list message to `[json-decode]`. Any other correct JSON data cannot be interpreted by the `[json-decode]`.
 
-(More about outputting data)
+### Output of a JSON object
+JSON objects are interpreted by `[json-decode]` as key value stores. Each key/value pair outputs a list on the left outlet, where the key is always converted to a symbol, while a symbol is converted according to the table above. Arrays and objects are converted to their string representation again and then output as a symbol.
+
+After all key/value are sent to the left outlet, a `bang` is emitted from the right outlet.
+
+**Example:**
+
+JSON string:
+
+    {
+      "id": 1, 
+      "active": true, 
+      "obsolete": false, 
+      "name": "PuREST JSON", 
+      "objects": ["json-decode", "json-encode", "urlparams", "rest", "oauth"], 
+      "author": {"name": "me", "age": "none of your business"}
+    }
+
+Output:
+
+1. left: `list id 1`
+1. left: `list active 1`
+1. left: `list obsolete 0`
+1. left: `list name PuREST JSON`
+1. left: `list objects ["json-decode"\, "json-encode"\, "urlparams"\, "rest"\, "oauth"]`
+1. left: `list author {"name": "me"\, "age": "none of your business"}`
+1. right: `bang`
+
+### Output of an Array of JSON objects
+An array generates the same output as a series of JSON objects, including `bang` messages on the right outlet.
+
+**Example:**
+
+JSON string:
+
+    [{"key": "value", "id": 1}, 
+    {"id": 2}, 
+    {"id": 3}]`
+
+Output:
+
+1. left: `list key value`
+1. left: `list id 1`
+1. right: `bang`
+1. left: `list id 2`
+1. right: `bang`
+1. left: `list id 3`
+1. right: `bang`
+
+### Some hints for data processing
+- Use `list trim` from list-abs for trimming the list selector off the output and then use `[route]` for the data. If you want to create new lists, feed them into `[pack]`.
+- If you process an array of same object types, use the approach above and store the values in a FIFO buffer, e. g. `[fifop]` from zexy or `[list-fifo]` from list-abs.
+- So not expect JSON data to be ordered: `{"id": 1, "name: "my name"}` and `{"name": "my name", "id": 1}` are in fact the same object. Use `[pack]` and the `bang` from the right outlet to create your own lists.
 
 ## `[json-encode]`
 
@@ -33,7 +85,7 @@ You must feed a valid one JSON object or array in a symbol or list message to `[
 
 The file must contain exactly one JSON object. If you want to read an array, you must wrap the array in an object. 
 
-Example:
+**Example:**
 
 `[{"key": "value"}, {"another key": "another value"}]` cannot be read, but `{"wrapping": [{"key": "value"}, {"another key": "another value"}]}` can.
 
@@ -48,14 +100,14 @@ If the additional parameters can be converted to a JSON object, then the resulti
 
 Adding a value with an already stored key will result in overwriting the existing value.
 
-Examples: 
+**Example:**
 - `[add key 1(` will store `{"key":1}`.
 - `[add key first second third(` will store `{"key":"first second third"}`.
 - `[add key {"first":"second third"}(` will store `{"key":{first: "second third"}}`.
 
 `[array(` will add data to an array with the name of the key. The members of the array will be sorted in the specified order. If a value with the same key exists, that already exists, but was stored with `[add(`, the value will be discarded. A new `[add(` message with the same key will discard the stored array.
 
-Example:
+**Example:**
 
 1. `[add id 1(` => `{"id": 1}`.
 1. `[array id 2(` => `{"id": [2]}`.
