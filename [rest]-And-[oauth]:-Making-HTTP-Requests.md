@@ -11,7 +11,7 @@ After a successful HTTP request (HTTP stati 200 and smaller than 300), both obje
 
 If the HTTP result is not successful as defined above, then the right outlet will output a float with the HTTP error code, and on the console the HTTP status will be output as an error message, e.g. `HTTP error while performing request: 404`
 
-If there is an error during the HTTP request (timeout, DNS problems), then the right outlet will output a list with the cURL error code and the message, while additionally outputting the message on the console, (TODO: insert example).
+If there is an error during the HTTP request (timeout, DNS problems), then the right outlet will output a list with the cURL error code and the message, while additionally outputting the message on the console, e.g. `Error while performing request: Timeout was reached`.
 
 With this information you can distinguish a HTTP error from a cURL error, and react accordingly.
 
