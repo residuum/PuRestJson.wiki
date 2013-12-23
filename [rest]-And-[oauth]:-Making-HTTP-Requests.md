@@ -7,7 +7,7 @@ The library contains two distinct objects for RESTful web requests, `[rest]` and
 ## Common Functionality
 Both `[rest]` and `[oauth]` can be initialized with a base URL and additional parameters either as creation arguments or using the `[init(` message.
 
-After a successful HTTP request (HTTP stati 200 and smaller than 300), both objects will output the message body on the left outlet, followed by a `bang` on the right outlet. HTTP redirects by stati 301 and 302 are followed by the objects.
+After a successful HTTP request (HTTP stati with a numerical value of at least 200 and less than 300), both objects will output the message body on the left outlet, followed by a `bang` on the right outlet. HTTP redirects by stati 301 and 302 are followed by the objects.
 
 If the HTTP result is not successful as defined above, then the right outlet will output a float with the HTTP error code, and on the console the HTTP status will be output as an error message, e.g. `HTTP error while performing request: 404` on console, `404` on right outlet.
 
@@ -52,7 +52,78 @@ If the server uses a self-signed TLS certificate or the certificate authority (C
 Before doing that, [you should be aware of the risks](http://pic.dhe.ibm.com/infocenter/wmqv7/v7r1/topic/com.ibm.mq.doc/sy10670_.htm).
 
 ## `[rest]`: HTTP Requests
-(TODO)
+`[rest]` accepts the following HTTP verbs: GET, POST, PUT and DELETE. The messages corresponding to the requests are `[GET(`, `[POST(`, `[PUT(` and `[DELETE(`, and these messages need at least one additional parameter, the URL of the requests. If you have set a base URL, the URL is concatenated with the base URL.
+
+**Examples:**
+
+* If the base URL is set to `http://www.example.com/`, then `[GET data/1(` will send an HTTP GET request to `http://www.example.com/data/1`.
+* If no base URL is set, then `[DELETE http://www.example.com/data/1(` will send an HTTP DELETE request to `http://www.example.com/data/1`.
+* If the base URL is set to `http://www.example.com/`, then `[GET http://www.example.com/data/1(` will send an HTTP GET request to `http://www.example.com/http://www.example.com/data/1` (and probably result in a 404 error).
+
+`[POST(` and `[PUT(` requests usually need additional data. This data is set as additional parameters. These parameters are concatenated with a space in between.
+
+**Example:**
+
+`[POST http://www.example.com/data id=1&name=my%20name(` will send an HTTP POST request to `http://www.example.com/data` and include `id=1&name=my%20name` as POST parameters.
+
+### Initialization
+You can initialize `[rest]` with creation arguments as well as with the `[init(` message. Both methods require 0, 1 or 4 parameters.
+
+#### No Parameters
+If you use no parameters on creation or in the `[init(` message, then no base URL is set and any previously set cookie data is deleted.
+
+#### 1 Parameter
+If you use exactly 1 parameter, then this is set as the base URL. Previously set cookie data is deleted.
+
+**Example:**
+
+`[init https://www.example.com(` will set the base URL to `https://www.example.com`
+
+#### 4 Parameters
+If you use exactly 4 parameters, then the parameters set the base URL, login URL, username and password for cookie authentication in this order. `[rest]` will then try to login at the specified URL with the username and password and set a cookie for later requests (see below).
+
+### Different Authentication Methods
+`[rest]` can use basic HTTP authentication as well as cookie authentication. 
+
+#### Basic HTTP Authentication
+If a webservice is configured with basic HTTP authentication, then include the credentials in the URL after the protocol part, separating username and password by a colon, and before the remainder of the correct URL. 
+
+**Example:**
+
+The service at https://www.example.com/ needs authentication, and your username is myname, your password is mysupersecret. To access the data, use `[GET https://myname:mysupersecret@www.example.com(`.
+
+This works in the base URL as well as in any HTTP request. As the part `myname:mysupersecret` gets converted to an HTTP request header before actually sending the request, a TLS secured connection will encrypt the credentials.
+
+Alternatively, you can also set the HTTP header manually.
+
+#### Cookie Authentication
+If you initialize `[rest]` with 4 parameters, then the object will try to log in using the parameters.
+
+**Example:**
+
+`[init https://www.example.com /login.php username myspecialpassword(` will do the following:
+1. Set the base URL to `https://www.example.com`
+2. Send a POST request to https://www.example.com/login.php` with the data of `user=username&password=myspecialpassword`.
+3. Wait for the returned data. If the login is successful, then it will parse the HTTP response header for a line starting with `Set-Cookie:`. The remainder of this line (without the trailing semicolon) will be saved for later requests, e.g. the line `Set-Cookie:login=username;` will save `login=username`.
+4. All later requests will include the HTTP request header `Cookie:` with the saved value, in the result above, this means `Cookie:login=username`.
+
+Only the first returned cookie will be used, and only one value ate a time will be saved. 
 
 ## `[oauth]`: OAuth 1.0 Requests
-(TODO)
+`[oauth]` accepts the following HTTP verbs: GET and POST. The messages corresponding to the requests are `[GET(` and `[POST(`, and these messages need at least one additional parameter, the URL of the requests relative to the base URL.
+
+**Examples:**
+
+* If the base URL is set to `http://www.example.com/`, then `[GET data/1(` will send an HTTP GET request to `http://www.example.com/data/1`.
+* If the base URL is set to `http://www.example.com/`, then `[GET http://www.example.com/data/1(` will send an HTTP GET request to `http://www.example.com/http://www.example.com/data/1` (and probably result in a 404 error).
+
+`[POST(` requests usually need additional data. This data is set as additional parameters. These parameters are concatenated with a space in between.
+
+**Example:**
+
+If the base URL is set to `http://www.example.com/`, then `[POST data id=1&name=my%20name(` will send an HTTP POST request to `http://www.example.com/data` and include `id=1&name=my%20name` as POST parameters.
+
+### Initialization
+
+### OAuth Signature Method
+
