@@ -102,6 +102,7 @@ If you initialize `[rest]` with 4 parameters, then the object will try to log in
 **Example:**
 
 `[init https://www.example.com /login.php username myspecialpassword(` will do the following:
+
 1. Set the base URL to `https://www.example.com`
 2. Send a POST request to https://www.example.com/login.php` with the data of `user=username&password=myspecialpassword`.
 3. Wait for the returned data. If the login is successful, then it will parse the HTTP response header for a line starting with `Set-Cookie:`. The remainder of this line (without the trailing semicolon) will be saved for later requests, e.g. the line `Set-Cookie:login=username;` will save `login=username`.
