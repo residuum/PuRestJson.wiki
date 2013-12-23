@@ -108,7 +108,7 @@ If you initialize `[rest]` with 4 parameters, then the object will try to log in
 3. Wait for the returned data. If the login is successful, then it will parse the HTTP response header for a line starting with `Set-Cookie:`. The remainder of this line (without the trailing semicolon) will be saved for later requests, e.g. the line `Set-Cookie:login=username;` will save `login=username`.
 4. All later requests will include the HTTP request header `Cookie:` with the saved value, in the result above, this means `Cookie:login=username`.
 
-Only the first returned cookie will be used, and only one value ate a time will be saved. 
+Only the first returned cookie will be used, and only one value at a time will be saved. The parameters for sending the username and password to the server cannot be renamed. This works e.g. for CouchDB logins.
 
 ## `[oauth]`: OAuth 1.0 Requests
 `[oauth]` accepts the following HTTP verbs: GET and POST. The messages corresponding to the requests are `[GET(` and `[POST(`, and these messages need at least one additional parameter, the URL of the requests relative to the base URL.
