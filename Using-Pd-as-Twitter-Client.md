@@ -48,7 +48,7 @@ Open a web browser and go to https://api.twitter.com/oauth/authorize?oauth_token
 
 Now you get a PIN. This PIN will enable you to create your access token and access token key.
 
-First, we have to tell `[oauth]` to use your new oauth access token and credentials. To do so, we will need to use the temporary access token / secret pair for signing the next OAuth request. We can do this either by editing the creation values of `[oauth]` or by sending a `[url BASE_URL CONSUMER_KEY CONSUMER_SECRET YOUR_TEMP_TOKEN YOUR_TEMP_TOKEN_SECRET(` to it. Use your return values from before.
+First, we have to tell `[oauth]` to use your new oauth access token and credentials. To do so, we will need to use the temporary access token / secret pair for signing the next OAuth request. We can do this either by editing the creation values of `[oauth]` or by sending a `[init BASE_URL CONSUMER_KEY CONSUMER_SECRET YOUR_TEMP_TOKEN YOUR_TEMP_TOKEN_SECRET(` to it. Use your return values from before.
 Now send the PIN to Twitter to finally generate the read access token / secret pair. Use `[POST access_token oauth_identifier=YOUR_PIN(` for `[oauth]` to do so.
 
 Hopefully, you get a message similar to this in your Pd console:
@@ -56,7 +56,7 @@ Hopefully, you get a message similar to this in your Pd console:
     data1: symbol oauth_token=(YOUR_ACCESS_TOKEN)&amp;oauth_token_secret=(YOUR_ACCESS_TOKEN_SECRET)&amp;user_id=(YOUR_USER_ID)&amp;screen_name=(YOUR_TWITTER_SCREEN_NAME)
 
 ### Test Your Twitter Client
-You will need to tell `[oauth]` to use a) consumer key / secret pair and b) access token / secret pair. To do so, either set these (with the base url for all requests) in the creation arguments, or send these to it with the `[url(` message. Do this with the right instance of `[oauth]`.
+You will need to tell `[oauth]` to use a) consumer key / secret pair and b) access token / secret pair. To do so, either set these (with the base url for all requests) in the creation arguments, or send these to it with the `[init(` message. Do this with the right instance of `[oauth]`.
 
 Now, get your home timeline by issuing `[GET /1.1/statuses/home_timeline.json(` to `[oauth]`. Does your timeline appear in the Pd console? Great! Now tweet, search, do whatever the API allows.
 
