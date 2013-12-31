@@ -49,6 +49,7 @@ To clear the download location, use a `[file(` message without a parameter.
 If the server uses a self-signed TLS certificate or the certificate authority (CA) is not recognised by your setup, an SSL secured request will fail with an error message of `SSL peer certificate or SSH remote key was not OK` and a `51 SSL peer certificate or SSH remote key was not OK` on the right outlet. To disable checking for valid certificates, use a message of `[sslcheck 0(`. You can reenable the check with `[sslcheck 1(`
 
 **Caveat:**
+
 Before doing that, [you should be aware of the risks](http://pic.dhe.ibm.com/infocenter/wmqv7/v7r1/topic/com.ibm.mq.doc/sy10670_.htm).
 
 ## `[rest]`: HTTP Requests
@@ -90,7 +91,7 @@ If a webservice is configured with basic HTTP authentication, then include the c
 
 **Example:**
 
-The service at https://www.example.com/ needs authentication, and your username is myname, your password is mysupersecret. To access the data, use `[GET https://myname:mysupersecret@www.example.com(`.
+The service at `https://www.example.com/` needs authentication, and your username is myname, your password is mysupersecret. To access the data, use `[GET https://myname:mysupersecret@www.example.com(`.
 
 This works in the base URL as well as in any HTTP request. As the part `myname:mysupersecret` gets converted to an HTTP request header before actually sending the request, a TLS secured connection will encrypt the credentials.
 
@@ -104,7 +105,7 @@ If you initialize `[rest]` with 4 parameters, then the object will try to log in
 `[init https://www.example.com /login.php username myspecialpassword(` will do the following:
 
 1. Set the base URL to `https://www.example.com`
-2. Send a POST request to https://www.example.com/login.php` with the data of `user=username&password=myspecialpassword`.
+2. Send a POST request to `https://www.example.com/login.php` with the data of `user=username&password=myspecialpassword`.
 3. Wait for the returned data. If the login is successful, then it will parse the HTTP response header for a line starting with `Set-Cookie:`. The remainder of this line (without the trailing semicolon) will be saved for later requests, e.g. the line `Set-Cookie:login=username;` will save `login=username`.
 4. All later requests will include the HTTP request header `Cookie:` with the saved value, in the result above, this means `Cookie:login=username`.
 
@@ -125,6 +126,62 @@ Only the first returned cookie will be used, and only one value at a time will b
 If the base URL is set to `http://www.example.com/`, then `[POST data id=1&name=my%20name(` will send an HTTP POST request to `http://www.example.com/data` and include `id=1&name=my%20name` as POST parameters.
 
 ### Initialization
+You can initialize `[oauth]` with creation arguments as well as with the `[init(` message. Both methods require 0, 3 or 5 parameters.
+
+#### No Parameters
+If you use no parameters on creation or in the `[init(` message, then no base URL is set and any previously set credential data is deleted.
+
+#### 3 Parameter
+If you use exactly 3 parameter, then the parameters set the base URL, the consumer key (client key), and the consumer secret (client secret) in this order. Your access token and secret (token credentials) will be deleted.
+
+After using this value, `[oauth]` will be able to identify itself as a valid client to the server, but will not be able to invoke HTTP requests on behalf of a verified user. Usually, this is used to get token credentials for a user.
+
+**Example:**
+
+`[init https://www.example.com my_client_key my_client_secret(` will set the base URL to `https://www.example.com`, the client key to `my_client_key`, and the client secret to `my_client_secret`.
+
+#### 5 Parameters
+If you use exactly 3 parameter, then the parameters set the base URL, the consumer key (client key), the consumer secret (client secret), the access token, and the access secret in this order.
+
+**Example:**
+
+`[init https://www.example.com my_client_key my_client_secret my_token my_access_secret(` will set the base URL to `https://www.example.com`, the client key to `my_client_key`, the client secret to `my_client_secret`, the access token to `my_token`, and the access secret to `my_access_secret`.
 
 ### OAuth Signature Method
+Signatures are needed to verify the content of your HTTP request on the server-side and authenticate the credentials. OAuth 1.0 has three methods for generating signatures: HMAC-SHA1, plaintext  and RSA-SHA1. These methods can be set using the `[method(` message.
 
+#### HMAC-SHA1
+This is the default method and is used by most services. 
+
+If you want to set this method explicitely, use the `[method HMAC(` message.
+
+#### Plaintext
+If you set `[oauth]` to use this method, your credentials are sent in plaintext, i.e. anyone can read your credentials from the sent data. This method is discouraged and only safe, if you use TLS secured connections and not use `[GET(` requests, as the data in that case is included in the URL. 
+
+The message to set this method is `[method PLAINTEXT(`. Because of the inherent insecurity, a warning is displayed on the Pd console.
+
+#### RSA-SHA1
+Instead of using client and access credentials, this method uses an RSA private key to sign the requests. You will still need to provide the credentials to `[oauth]`, but these values will not be used. Set the values to dummy values. This will only work, if your version of liboauth is at least 1.0.1, in prior versions, this is not implemented, and a warning will be displayed on the Pd console.
+
+The message to set this method is `[method RSA the_RSA_private_key(`. 
+
+**Example:**
+
+    [method RSA -----BEGIN PRIVATE KEY----- 
+    MIICdgIBADANBgkqhkiG9w0BAQEFAASCAmAwggJcAgEAAoGBALRiMLAh9iimur8V
+    A7qVvdqxevEuUkW4K+2KdMXmnQbG9Aa7k7eBjK1S+0LYmVjPKlJGNXHDGuy5Fw/d
+    7rjVJ0BLB+ubPK8iA/Tw3hLQgXMRRGRXXCn8ikfuQfjUS1uZSatdLB81mydBETlJ
+    hI6GH4twrbDJCR2Bwy/XWXgqgGRzAgMBAAECgYBYWVtleUzavkbrPjy0T5FMou8H
+    X9u2AC2ry8vD/l7cqedtwMPp9k7TubgNFo+NGvKsl2ynyprOZR1xjQ7WgrgVB+mm
+    uScOM/5HVceFuGRDhYTCObE+y1kxRloNYXnx3ei1zbeYLPCHdhxRYW7T0qcynNmw
+    rn05/KO2RLjgQNalsQJBANeA3Q4Nugqy4QBUCEC09SqylT2K9FrrItqL2QKc9v0Z
+    zO2uwllCbg0dwpVuYPYXYvikNHHg+aCWF+VXsb9rpPsCQQDWR9TT4ORdzoj+Nccn
+    qkMsDmzt0EfNaAOwHOmVJ2RVBspPcxt5iN4HI7HNeG6U5YsFBb+/GZbgfBT3kpNG
+    WPTpAkBI+gFhjfJvRw38n3g/+UeAkwMI2TJQS4n8+hid0uus3/zOjDySH3XHCUno
+    cn1xOJAyZODBo47E+67R4jV1/gzbAkEAklJaspRPXP877NssM5nAZMU0/O/NGCZ+
+    3jPgDUno6WbJn5cqm8MqWhW1xGkImgRk+fkDBquiq4gPiT898jusgQJAd5Zrr6Q8
+    AO/0isr/3aa6O6NLQxISLKcPDk2NOccAfS/xOtfOz4sJYM3+Bs4Io9+dZGSDCA54
+    Lw03eHTNQghS0A==
+    -----END PRIVATE KEY-----(
+
+ 
