@@ -81,6 +81,7 @@ This file is used in `[oauth]` and `[rest]`.
 All functions are prefixed with `strlist_`.
 
 ### Reasons for using C99
+* Variadic macros
 * In older implementations `json_object_object_foreach` requires C99: https://github.com/json-c/json-c/pull/73
 * C99 forces the memory layout for using casting to structs: [§ 6.2.5, 20 of the standard](http://www.open-std.org/jtc1/sc22/WG14/www/docs/n1256.pdf): 
 
