@@ -141,7 +141,7 @@ After using this value, `[oauth]` will be able to identify itself as a valid cli
 `[init https://www.example.com my_client_key my_client_secret(` will set the base URL to `https://www.example.com`, the client key to `my_client_key`, and the client secret to `my_client_secret`.
 
 #### 5 Parameters
-If you use exactly 3 parameter, then the parameters set the base URL, the consumer key (client key), the consumer secret (client secret), the access token, and the access secret in this order.
+If you use exactly 5 parameter, then the parameters set the base URL, the consumer key (client key), the consumer secret (client secret), the access token, and the access secret in this order.
 
 **Example:**
 
