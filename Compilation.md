@@ -4,6 +4,8 @@ The package uses the [Pd library template](https://puredata.info/docs/developer/
 
 With version 0.11, json-c have changed the library path and name. If your system has an older version of json-c, please use the branch `json-c-0.10` for compiling, but this branch is only updated on new releases.
 
+When you use static versions of libcurl, i.e. on Windows and Mac OS X, you will need the file [cacert.pem from the libcurl website](http://curl.haxx.se/docs/caextract.html). Put the downloaded file in the directory of PuREST JSON.
+
 ## Linux
 You need build-essentials, header files for puredata, libjson0, libcurl4, liboauth. If you have Debian or a derivative (e.g. Ubuntu, Linux Mint), you can install the build utils and needed headers with `apt-get install build-essentials puredata-dev libjson0-dev libcurl4-openssl-dev liboauth-dev`. If you are not root, prefix the command with `sudo`.
 
@@ -71,6 +73,8 @@ You will need to set up part of the [Pd build environment on your computer](http
 Run `make` in the purest_json folder.
 
 If the build succeeded, run `./embed-MacOSX-dependencies.sh` to embed the dependencies in the shared library.
+
+On the Mac OS X system that runs Pd, you will need SSL certificates to verify the signatures. You can  [download certificates in PEM format from cURL website](http://curl.haxx.se/docs/caextract.html). Copy the file `cacert.pem` in the same directory as rest.pd_darwin and oauth.pd_darwin, as the library expects the file to reside there.
 
 ## Cross-compilation for Windows on UNIX-like systems (Linux / *BSD / Mac OS X) with MXE
 Get the development version of MXE from [their Github repository](https://github.com/mxe/mxe) and setup MXE, so that the cross compilation tools are in your PATH environmental variable.
