@@ -53,7 +53,7 @@ If the server uses a self-signed TLS certificate or the certificate authority (C
 Before doing that, [you should be aware of the risks](http://pic.dhe.ibm.com/infocenter/wmqv7/v7r1/topic/com.ibm.mq.doc/sy10670_.htm).
 
 ## `[rest]`: HTTP Requests
-`[rest]` accepts the following HTTP verbs: GET, POST, PUT and DELETE. The messages corresponding to the requests are `[GET(`, `[POST(`, `[PUT(` and `[DELETE(`, and these messages need at least one additional parameter, the URL of the requests. If you have set a base URL, the URL is concatenated with the base URL.
+`[rest]` accepts the following HTTP verbs: GET, POST, PUT, DELETE, HEAD, PATCH, TRACE and OPTIONS. The messages corresponding to the requests are `[GET(`, `[POST(`, `[PUT(`, `[DELETE(`, `[HEAD(`, `[PATCH(`, `[TRACE(` and `[OPTIONS(`, and these messages need at least one additional parameter, the URL of the requests. If you have set a base URL, the URL is concatenated with the base URL.
 
 **Examples:**
 
@@ -112,7 +112,7 @@ If you initialize `[rest]` with 4 parameters, then the object will try to log in
 Only the first returned cookie will be used, and only one value at a time will be saved. The parameters for sending the username and password to the server cannot be renamed. This works e.g. for CouchDB logins.
 
 ## `[oauth]`: OAuth 1.0 Requests
-`[oauth]` accepts the following HTTP verbs: GET and POST. The messages corresponding to the requests are `[GET(` and `[POST(`, and these messages need at least one additional parameter, the URL of the requests relative to the base URL.
+`[oauth]` accepts the following HTTP verbs: GET and POST. The messages corresponding to the requests are `[GET(`, `[POST(` and `[HEAD(`, and these messages need at least one additional parameter, the URL of the requests relative to the base URL.
 
 **Examples:**
 
