@@ -25,7 +25,7 @@ Feeding a symbol or list to `[json-decode]` will parse the values and generate a
 You must feed exactly one valid JSON object or array of objects as a symbol or list message to `[json-decode]`. Any other correct JSON data cannot be interpreted by the `[json-decode]`.
 
 ### Output of a JSON object
-JSON objects are interpreted by `[json-decode]` as key value stores. Each key/value pair outputs a list on the left outlet, where the key is always converted to a symbol, while a symbol is converted according to the table above. Arrays and objects are converted to their string representation again and then output as a symbol.
+JSON objects are interpreted by `[json-decode]` as key value stores. Each key/value pair outputs a list on the left outlet, where the key is always converted to a symbol, while the value is converted according to the table above. Arrays and objects are converted to their string representation again and then output as a symbol.
 
 After all key/value are sent to the left outlet, a `bang` is emitted from the right outlet.
 
@@ -83,7 +83,7 @@ Output:
 ## `[json-encode]`
 
 ### Reading and Writing JSON files
-`[json-encode]` can hold one JSON object at a time in its memory. Therefore, if you read JSON data from a file using the `[read(` message. The message needs exactly one additional parameter, the path to the file to read.
+`[json-encode]` can hold one JSON object at a time in its memory. Therefore, if you read JSON data from a file using the `[read(` message, the message needs exactly one additional parameter, the path to the file to read.
 
 The file must contain exactly one JSON object. If you want to read an array, you must wrap the array in an object. 
 
