@@ -3,7 +3,7 @@ If you want to contribute to the development of the software, every help is much
 ## Bugs And Wishes
 If you found any bugs in the software or would like a feature implemented, please open a new issue on [the bug tracker](https://github.com/residuum/PuRestJson/issues) or send an email to [purest-json-bugs@ix.residuum.org](mailto:purest-json-bugs@ix.residuum.org).
 
-## Delevopment
+## Development
 Feel free to fork the project and submit pull requests, if you want to implement some features or fix some bugs. If possible, please open a new issue on [the bug tracker](https://github.com/residuum/PuRestJson/issues), so that noone else tries to fix or implement the same issue.
 
 If you need some help with writing externals for Pd, read the [excellent how-to on that subject](http://iem.at/pd/externals-HOWTO/).
