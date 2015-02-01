@@ -7,6 +7,8 @@ The library contains two distinct objects for RESTful web requests, `[rest]` and
 ## Common Functionality
 Both `[rest]` and `[oauth]` can be initialized with a base URL and additional parameters either as creation arguments or using the `[init(` message.
 
+Both objects can issue GET, POST, PUT, DELETE, HEAD, PATCH, OPTIONS and TRACE requests.
+
 After a successful HTTP request (HTTP stati with a numerical value of at least 200 and less than 300), both objects will output the message body on the left outlet, followed by a `bang` on the right outlet. HTTP redirects by stati 301 and 302 are followed by the objects.
 
 If the HTTP result is not successful as defined above, then the right outlet will output a float with the HTTP error code, and on the console the HTTP status will be output as an error message, e.g. `HTTP error while performing request: 404` on console, `404` on right outlet.
@@ -61,7 +63,7 @@ Before doing that, [you should be aware of the risks](http://pic.dhe.ibm.com/inf
 * If no base URL is set, then `[DELETE http://www.example.com/data/1(` will send an HTTP DELETE request to `http://www.example.com/data/1`.
 * If the base URL is set to `http://www.example.com/`, then `[GET http://www.example.com/data/1(` will send an HTTP GET request to `http://www.example.com/http://www.example.com/data/1` (and probably result in a 404 error).
 
-`[POST(` and `[PUT(` requests usually need additional data. This data is set as additional parameters. These parameters are concatenated with a space in between.
+`[POST(`, `[PUT(` and `[PATCH(` requests usually need additional data. This data is set as additional parameters. These parameters are concatenated with a space in between.
 
 **Example:**
 
@@ -112,14 +114,14 @@ If you initialize `[rest]` with 4 parameters, then the object will try to log in
 Only the first returned cookie will be used, and only one value at a time will be saved. The parameters for sending the username and password to the server cannot be renamed. This works e.g. for CouchDB logins.
 
 ## `[oauth]`: OAuth 1.0 Requests
-`[oauth]` accepts the following HTTP verbs: GET and POST. The messages corresponding to the requests are `[GET(`, `[POST(` and `[HEAD(`, and these messages need at least one additional parameter, the URL of the requests relative to the base URL.
+`[oauth]` accepts the following HTTP verbs: GET, POST, PUT, DELETE, HEAD, PATCH, TRACE and OPTIONS. The messages corresponding to the requests are `[GET(`, `[POST(`, `[PUT(`, `[DELETE(`, `[HEAD(`, `[PATCH(`, `[TRACE(` and `[OPTIONS(`, and these messages need at least one additional parameter, the URL of the requests relative to the base URL.
 
 **Examples:**
 
 * If the base URL is set to `http://www.example.com/`, then `[GET data/1(` will send an HTTP GET request to `http://www.example.com/data/1`.
 * If the base URL is set to `http://www.example.com/`, then `[GET http://www.example.com/data/1(` will send an HTTP GET request to `http://www.example.com/http://www.example.com/data/1` (and probably result in a 404 error).
 
-`[POST(` requests usually need additional data. This data is set as additional parameters. These parameters are concatenated with a space in between.
+`[POST(`, `[PUT(` and `[PATCH(` requests usually need additional data. This data is set as additional parameters. These parameters are concatenated with a space in between.
 
 **Example:**
 
