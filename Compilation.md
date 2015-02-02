@@ -14,12 +14,10 @@ Drop the sources in a directory and run `make`. You will get files with a suffix
 ### Building a deb package (Optional for Debian Based Distributions)
 Install the package devscript with `apt-get install devscript`.
 
-Remove the file embed-MacOSX-dependencies.sh.
-
 Run `make dpkg-deb`, you will get a deb file in the parent folder. The resulting package will have the following name structure: `pd-purest-json_{version}_{debian_architecture}.deb`, e.g. `pd-purest-json_0.11_i386.deb`. Install this file with `dpkg -i pd-purest-json_0.11_i386.deb`.
 
 ## Windows with MinGW
-_This section is outdated_
+_This section is outdated and probably will not work_
 
 You need to install MinGW on your computer. Follow the instructions on http://puredata.info/docs/developer/WindowsMinGW leaving out Cygwin. If you do not plan to compile Pd-extended, you may stop after following the instructions for "MinGW extras".
 
@@ -43,16 +41,6 @@ To use the library, you will also need the dll from the libcurl download, and re
 ## Compilation on Mac OS X
 I do not have a Mac available, so the following instructions are probably not entirely correct:
 
-### Using Homebrew
-[Homebrew](http://brew.sh/) looks like the newer and recommended way to get third party libraries on Mac OS X. The dependencies should be installable by running
-
-`brew install json-c curl liboauth` 
-
-After [setting up the build environment for Pd](https://puredata.info/docs/developer), you should be able to build PuREST JSON by running `make` in the purest_json folder.
-
-If the build succeeded, run `./embed-MacOSX-dependencies.sh` to embed the dependencies in the shared library.
-
-
 ### Using Fink
 You will need to install [json-c](http://pdb.finkproject.org/pdb/package.php/json-c), [libcurl4](http://pdb.finkproject.org/pdb/package.php/libcurl4) and [libcurl4-shibs](http://pdb.finkproject.org/pdb/package.php/libcurl4-shibs) via [Fink](http://www.finkproject.org/) by running
 
@@ -75,6 +63,17 @@ Run `make` in the purest_json folder.
 If the build succeeded, run `./embed-MacOSX-dependencies.sh` to embed the dependencies in the shared library.
 
 On the Mac OS X system that runs Pd, you will need SSL certificates to verify the signatures. You can  [download certificates in PEM format from cURL website](http://curl.haxx.se/docs/caextract.html). Copy the file `cacert.pem` in the same directory as rest.pd_darwin and oauth.pd_darwin, as the library expects the file to reside there.
+
+### Using Homebrew
+[Homebrew](http://brew.sh/) looks like the newer and recommended way to get third party libraries on Mac OS X. This has not been tested, but the basic steps are outlined here anyway.
+
+The dependencies should be installable by running
+
+`brew install json-c curl liboauth` 
+
+After [setting up the build environment for Pd](https://puredata.info/docs/developer), you should be able to build PuREST JSON by running `make` in the purest_json folder.
+
+If the build succeeded, run `./embed-MacOSX-dependencies.sh` to embed the dependencies in the shared library.
 
 ## Cross-compilation for Windows on UNIX-like systems (Linux / *BSD / Mac OS X) with MXE
 Get the development version of MXE from [their Github repository](https://github.com/mxe/mxe) and setup MXE, so that the cross compilation tools are in your PATH environmental variable.
