@@ -1,8 +1,8 @@
 The library contains two distinct objects for RESTful web requests, `[rest]` and `[oauth]`. Both objects have a lot of functionality in common, but are used in differenct scenarios: 
 
-`[rest]` is used for simple RESTful requests, and can issue `GET`, `POST`, `PUT` and `DELETE`. 
+`[rest]` is used for simple RESTful requests, and can issue `GET`, `POST`, `PUT`, `DELETE`, `HEAD`, `PATCH`, `OPTIONS` and `TRACE`. 
 
-`[oauth]` is used for [OAuth 1.0](http://tools.ietf.org/html/rfc5849) requests. Due to the architecture of OAuth 1.0, only `GET` and `POST` requests are supported.
+`[oauth]` is used for [OAuth 1.0](http://tools.ietf.org/html/rfc5849) requests, and can issue `GET`, `POST`, `PUT`, `DELETE`, `HEAD`, `PATCH`, `OPTIONS` and `TRACE`. 
 
 ## Common Functionality
 Both `[rest]` and `[oauth]` can be initialized with a base URL and additional parameters either as creation arguments or using the `[init(` message.
