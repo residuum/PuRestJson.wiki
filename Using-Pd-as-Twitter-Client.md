@@ -1,6 +1,6 @@
 This tutorial will show you, how you can create your own Twitter client for Pd. You will learn how to use PuREST JSON for OAuth authentication, and you will be able to apply the methodology to create clients for other webservices.
 
-In the examples folder, you can find the patch twitter-client.pd. You will only need to fill in your credentials, that you will get with the patch itself.
+In the examples folder, you can find the patch `twitter-client.pd`. You will only need to fill in your credentials, that you will get with the patch itself.
 
 In this tutorial, I will use the following notation:
 * `[my object]`: an object with the name "my-object".
@@ -16,7 +16,9 @@ As the token credentials are different from login name and password, the webserv
 When the application has both tokens and secrets, it needs to sign each request to the service with these.
 Most of these is done under the hood of `[oauth]`. What you will learn in this tutorial, is how to get your application token and secret, the user's token and secret, and how to read developer documentation. The latter skill is important for creating your own clients for other services.
 
-**Caveat!** This document makes some assumptions, which were true at the time of writing (October 2012): My client credentials are still valid, despite me giving it away in the example patch. Twitter have not changed their API, or the API is still supported.
+**Caveat!** This document makes some assumptions, which were true at the time of the last edit (May 2015): My client credentials are still valid, despite me giving it away in the example patch. Twitter have not changed their API, or the API is still supported.
+
+This document goes through the file `twitter-client.pd` in the examples step by step.
 
 ## Setting Up Your Application
 All information about the Twitter API can be found at [https://dev.twitter.com/](https://dev.twitter.com/).
@@ -31,9 +33,13 @@ After registering your application, you get your consumer key and secret. These 
 On that page, you can also create your own access token and access token secret.
 
 ### Getting Access Token and Access Token Secret
+This section discusses the operations in the subpatch `[pd authorize]`.
+
+![pd authorize](https://raw.github.com/residuum/PuRestJson/master/manual/twitter-authorize.png)
+
 You may skip this step, if you created your own access token and access token secret at the Twitter website.
 
-Initialize `[oauth]` with the base URL, consumer key, and consumer secret (the leftmost instance of `[oauth]` already uses the PuREST JSON credentials). 
+Initialize `[oauth]` with the base URL, consumer key, and consumer secret (the instance of `[oauth]` already uses the PuREST JSON credentials). 
 
 Use `[POST /oauth/request_token(` method at `[oauth]`. `[oauth]` will issue a request to https://api.twitter.com/oauth/request_token and sign the request with the consumer credentials.
 
@@ -56,19 +62,67 @@ Hopefully, you get a message similar to this in your Pd console:
     data1: symbol oauth_token=(YOUR_ACCESS_TOKEN)&amp;oauth_token_secret=(YOUR_ACCESS_TOKEN_SECRET)&amp;user_id=(YOUR_USER_ID)&amp;screen_name=(YOUR_TWITTER_SCREEN_NAME)
 
 ### Test Your Twitter Client
+This section describes the subpatch `[pd simple-operations]`.
+
+![pd simple-operations](https://raw.github.com/residuum/PuRestJson/master/manual/twitter-simple.png)
+
 You will need to tell `[oauth]` to use a) consumer key / secret pair and b) access token / secret pair. To do so, either set these (with the base url for all requests) in the creation arguments, or send these to it with the `[init(` message. Do this with the right instance of `[oauth]`.
 
-Now, get your home timeline by issuing `[GET /1.1/statuses/home_timeline.json(` to `[oauth]`. Does your timeline appear in the Pd console? Great! Now tweet, search, do whatever the API allows.
+Now, get your home timeline by issuing `[GET /1.1/statuses/home_timeline.json(` to `[oauth]`. Does your timeline appear in the Pd console? Great!
+
+Now you can even send tweets from inside Pd. To do so, POST your status update. Two things must be considered: The message must be correctly URL encoded using `[urlparams]`. This example only sets the text, for more parameters, [see the documentation](https://dev.twitter.com/rest/reference/post/statuses/update).
+
+## Let's Search and Sonify Tweets
+This section discusses the subpatch `[pd sonify-it]` and includes operations on JSON data.
+
+![pd sonify-it](https://raw.github.com/residuum/PuRestJson/master/manual/twitter-sonify.png)
+
+As this example is quite complicated, this is seperated in diverse subpatches. 
+
+### Search for Data
+The [search API is extensively documented](https://dev.twitter.com/rest/public/search). In our case we search for tweets containing the hashtag `#Puredata`. This leads to an output similar to the following on the end of `[oauth]`.
+
+    \{"statuses":[\{"metadata":\{"iso_language_code":"en"\\,"result_type":"recent"\}\\,"created_at":"Thu Apr 09 21:33:41 +0000 1970"\\,"id":111\\,"id_str":"111"\\,"text":"#PureData 
+
+The next logical step is disecting the message and finding suitable data for sonification. This example settles on the tweet message, user name and display name.
+
+### Transform the JSON string to Pd symbols
+This section discusses the subpatch `[pd data-transform]`.
+
+![Transforming the JSON data](https://raw.github.com/residuum/PuRestJson/master/manual/twitter-json.png)
+
+We first feed the output of `[oauth]` to the first instance of `[json-decode]`. This will generate a sequence of lists on the left output. After removing the list keyword using `[list trim]`, we can select only the symbol following the `statuses` beginning. This contains the status data.
+
+Using the second `[json-decode]` we decode the statuses. This is a JSON array, so we get a sequence of several objects that are decoded. We strip off the list keyword, and route our status members `text` and `user`. `user` is a JSON object itself, so we need another instance of `[json-decode]` to get `name` and `screen_name` from the object. As the output may contain spaces, instances of `[list2symbol]` or `[l2s]` from zexy are used to generate correct symbols.
+
+We pack these objects while not using the first inlet of `[pack]` for data. This gets connected to the right outlet of the second `[json-decode]`, so that after each array of the `statuses` array something like the following list is sent to the left outlet of the subpatch:
+
+    0 #Puredata\ is\ Turing\ complete!\ Yay Joe\ Doe joedoe1
+
+Beware: `\` is the escape character in Pd, so that the space following it is not a separator between two atoms but part of the symbol. This translates to: The user `Joe Doe` with the Twitter handle `joedoe1` has tweeted `#Puredata is Turing complete! Yay`.
+
+After everything is analysed, the first `[json-decode]` is done and outputs a bang on its right outlet, which is connected to the right outlet of the subpatch.
+
+Directly after the subpatch, `[fifop]` from zexy is used to store all lists of atoms. Using the bang from the right outlet of the subpatch, we can retrieve the first list and process it, beginning with `[unpack]`ing the list. Notice, that the first outlet is discarded, as this contains always `0`.
+
+### Sonifying the Data
+This is just a rough sketch of what else is going on in the patch.
+
+The tweet text is subsequently split into a sequence of the ASCII codes of the characters using `[spell]` from cyclone. Another FIFO buffer is used to store this sequence and is triggered by a metro. As the first ASCII codes 0x00 - 0x32 are non-printable characters, we do not generate a sound for those. The rest of the ASCII codes are interpreted as MIDI notes.
+
+For the name, we find the length of the symbol by using `[symbol2list]` or `[s2l]` from zexy with an empty separator. Counting the length of the resulting list with `[list length]`, we get the symbol length. The length of the name is used to determine the volume of the tweet sonification.
+
+Lastly we take the length of the username and use it to modify the frequency of an LFO.
 
 ## What's up with the Base URL stuff? Why Is It Used as the First Parameter to Everything?
-Consumer key and secret as well as access token and secret are sensitive data. Anybody getting the consumer key / secret pair in their hands can pose as that application to the webservice. Likewise, anybody getting their hand on the access token / secret pair <strong>can use the webservice with the provided accessibilty.
+Consumer key and secret as well as access token and secret are sensitive data. Anybody getting the consumer key / secret pair in their hands can pose as that application to the webservice. Likewise, anybody getting their hand on the access token / secret pair **can use the webservice with the provided accessibilty**.
 That means, if you send your OAuth request to the wrong webservice provider, you will get a 404 error back - in the best of all cases.
 
-In the worst case, the wrong webservice provider is malicious and guesses, that you wanted to use Twitter and use your credentials to **pose a your application with your access credentials**.
+In the worst case, the wrong webservice provider is malicious and guesses, that you wanted to use Twitter and use your credentials to **pose as your application with your access credentials**.
 
 Now, if you set base URL to http://example.com and issue a `[GET http://example.org/test(`, `[oauth]` will perform a GET request to http://example.comhttp://example.org/test, something not existant.
 
-## What Can I Do Now? Or: How to Read the API Documentation
+## What Else Can I Do Now? Or: How to Read the API Documentation
 This section assumes, that you are not a professional programmer or do not have much experience in reading API reference documents.
 
 Now, that we have a functional Twitter client, what are the possibilities? And how can I get information on how to use OAuth with other webservices?
@@ -82,7 +136,7 @@ Take the documentation for any method, e.g. [GET statuses/mentions_timeline](htt
 
 On the right side, you see a section "Resource Information", which contains "Authentication: Requires user context" as a link.
 
-So, we click on that link, and go to a page that tells us about OAuth authentication. We will need to use OAuth, so there is the link "Using OAuth" that gets us to another overview page. We will need to get an access token, which leeds us to [this wonderful selection page](https://dev.twitter.com/docs/auth/obtaining-access-tokens).
+So, we click on that link, and go to a page that tells us about OAuth authentication. We will need to use OAuth, so there is the link "Using OAuth" that gets us to another overview page. We will need to get an access token, which leads us to [this wonderful selection page](https://dev.twitter.com/docs/auth/obtaining-access-tokens).
 
 What do we want to do? We have a (kind of) desktop app, that can't access a browser, so we will need to use ... [PIN-based authorization](https://dev.twitter.com/docs/auth/pin-based-authorization). And now, all the steps are linked from there.
 
@@ -95,4 +149,4 @@ Let's say, you want to tweet from Pd and have already found the method [POST sta
 
 The important parts are marked with yellow by me. On the bottom of the page you can see examples, that tell you how to use the method.
 
-That's all there is, there's no magic in it.
+That's all there is, there's no inherent magic.

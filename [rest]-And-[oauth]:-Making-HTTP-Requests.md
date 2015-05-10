@@ -54,6 +54,11 @@ If the server uses a self-signed TLS certificate or the certificate authority (C
 
 Before doing that, [you should be aware of the risks](http://pic.dhe.ibm.com/infocenter/wmqv7/v7r1/topic/com.ibm.mq.doc/sy10670_.htm).
 
+### Consuming Streaming API
+If a service returns its data with a streaming API, you can output the data whenever a chunk is received. To set the mode to streaming, send a message `[mode stream(` to the object. To return to the standard blocking mode, send `[mode block(` to the object. The mode can be set during processing of a request.
+
+This is useful for webservices that keep connections open and send data on events, e.g. Twitter streaming API.
+
 ## `[rest]`: HTTP Requests
 `[rest]` accepts the following HTTP verbs: GET, POST, PUT, DELETE, HEAD, PATCH, TRACE and OPTIONS. The messages corresponding to the requests are `[GET(`, `[POST(`, `[PUT(`, `[DELETE(`, `[HEAD(`, `[PATCH(`, `[TRACE(` and `[OPTIONS(`, and these messages need at least one additional parameter, the URL of the requests. If you have set a base URL, the URL is concatenated with the base URL.
 

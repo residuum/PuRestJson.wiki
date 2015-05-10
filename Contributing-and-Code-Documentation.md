@@ -9,11 +9,11 @@ Feel free to fork the project and submit pull requests, if you want to implement
 If you need some help with writing externals for Pd, read the [excellent how-to on that subject](http://iem.at/pd/externals-HOWTO/).
 
 ### Code structure
-The whole project in written in C99. Every object and the library itself has a .c and a corresponding .h file. `purest_json.c` is only used to setup the library. `#define`s are done only in the .h files. `purest_json.h` is `#include`d in all objects.
+The whole project in written in C99. C code is in subfolder `src/`. Every object and the library itself has a .c and a corresponding .h file. `purest_json.c` is only used to setup the library. `#define`s are done only in the .h files. `purest_json.h` is `#include`d in all objects.
 
 Every object contains functions with a structure of `<OBJECT>_<FUNCTION>`with the exception of setup functions. Only functions that Pd needs to call are exported, and only exported functions are declared in the .h file, all other functions are static.
 
-If objects use utility functions, then the files are included as well, and the functions are prefixed with the name of the file, e.g. `ctw.c` includes functions named `ctw_<FUNCTION>`.
+Shared functions used by more than one object are in directory `src/inc`. The functions are prefixed with the name of the file, e.g. `ctw.c` includes functions named `ctw_<FUNCTION>`.
 
 ### Order of Functions And Declarations in .c Files
 1. `#include`s
@@ -60,9 +60,9 @@ This file is used in `[oauth]` and `[rest]`. In both objects, a `struct _ctw` is
 All functions are prefixed with `ctw_`.
 
 #### kvp.c
-kvp is short for **k**ey **v**alue **p**air. Three structs are defined in this file,`struct _v`, `struct _kvp`, and `struct _kvp_store`. `struct _kvp` is a linked list of key value pairs, while `struct _kvp_store` also keeps track of the count of the key value pairs and includes a `t_object` for outputting data. `struct _v` is a value, containing a union of `t_float` and `char *`, to distinguish between numbers and strings for JSON.
+kvp is short for **k**ey **v**alue **p**air. Three structs are defined in this file,`struct _v`, `struct _kvp`, and `struct _kvp_store`. `struct _kvp` is a key value pair, while `struct _kvp_store` includes a hash table of key value pair. `struct _v` is a value, containing a union of `t_float`, `char *` and `int` to distinguish between floats, strings and integers for JSON.
 
-This file is used in `[json-encode]` and `[urlparams]`. In both objects, a `struct _kvp_store` is the first member, so that casting is possible. 
+This file is used in `[json-encode]` and `[urlparams]`. In both objects, a `struct _kvp_store` is the first member, so that casting is possible.
 
 All functions are prefixed with `kvp_`.
 
@@ -91,4 +91,5 @@ All functions are prefixed with `strlist_`.
 
 ### Special Cases
 * `static char *string_remove_backslashes(char *source_string, size_t *memsize)` in `string.c` is surrounded by a `#ifndef NO_BACKSLASHES`. This function is not needed for `[urlparams]`, and therefore this is used to not get warnings on compilation.
-* There are only a few platform specific `#define`s, those are all declared in `purest_json.h`. Currently, these only affect Windows.
+* There are only a few platform specific `#define`s, those are all declared in `purest_json.h`.
+* `[json-encode]` can contain arrays, while `[urlparams]` cannot, so a `#define` is used in `kvp.c` to remove array functions and struct members for `[urlparams]`.

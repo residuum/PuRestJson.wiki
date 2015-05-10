@@ -1,10 +1,12 @@
 Compilation should be working on Linux, Windows with MinGW and Mac OS X. You will need header files of Puredata, as well as [libcurl](http://curl.haxx.se/), [json-c](https://github.com/json-c/json-c), and [liboauth](http://liboauth.sourceforge.net/).
 
-The package uses the [Pd library template](https://puredata.info/docs/developer/LibraryTemplate).
+The package build script is based on the [Pd library template](https://puredata.info/docs/developer/LibraryTemplate).
 
 With version 0.11, json-c have changed the library path and name. If your system has an older version of json-c, please use the branch `json-c-0.10` for compiling, but this branch is only updated on new releases.
 
 When you use static versions of libcurl, i.e. on Windows and Mac OS X, you will need the file [cacert.pem from the libcurl website](http://curl.haxx.se/docs/caextract.html). Put the downloaded file in the directory of PuREST JSON.
+
+If you have gotten the source code from git, you will first have to init the [uthash](http://troydhanson.github.io/uthash/) submodule by running `git submodule update --init`.
 
 ## Linux
 You need build-essentials, header files for puredata, libjson0, libcurl4, liboauth. If you have Debian or a derivative (e.g. Ubuntu, Linux Mint), you can install the build utils and needed headers with `apt-get install build-essentials puredata-dev libjson0-dev libcurl4-openssl-dev liboauth-dev`. If you are not root, prefix the command with `sudo`.

@@ -1,6 +1,8 @@
+The following examples are in the patch `examples/purest-json-test.pd`.
+
 ## Querying Webservices
 
-You can use [rest-json] to query webservices. I will explain this querying the history of the Makefile in the repository. You will see the handling of arrays in this example.
+You can use `[rest]` to query webservices. I will explain this querying the history of the Makefile in the repository. You will see the handling of arrays in this example.
 
 ![Webservice Example](https://raw.github.com/residuum/PuRestJson/master/manual/webservice-example.png)
 
