@@ -2,7 +2,7 @@ Compilation should be working on Linux, Windows with MinGW and Mac OS X. You wil
 
 The package build script is based on the [Pd library template](https://puredata.info/docs/developer/LibraryTemplate).
 
-With version 0.11, json-c have changed the library path and name. If your system has an older version of json-c, please use the branch `json-c-0.10` for compiling, but this branch is only updated on new releases.
+With version 0.11, json-c have changed the library path and name. If your system has an older version of json-c, you have to apply the patch `old-json-c-version.patch` via `patch -p1 < old-json-c-version.patch`.
 
 When you use static versions of libcurl, i.e. on Windows and Mac OS X, you will need the file [cacert.pem from the libcurl website](http://curl.haxx.se/docs/caextract.html). Put the downloaded file in the directory of PuREST JSON.
 
