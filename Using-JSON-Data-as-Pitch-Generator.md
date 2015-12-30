@@ -1,46 +1,30 @@
 This tutorial will show you, how you can get data from a simple RESTful webservice and generate sound from it.
 
-In the examples folder, you can find the patch `the-sound-of-money.pd`. You will only need to fill in your credentials, that you will get with the patch itself.
-
 In this tutorial, I will use the following notation:
 * `[my object]`: an object with the name "my-object".
 * `[my own message(`: a message with the content "my own message".
 
 ## Getting the Data
-This example gets the daily trading prices of Bitcoin starting from September 2011. This is made with [Scraperwiki](https://scraperwiki.com/), an online service that lets you scrape webpages or download data on regular intervals. In that case, it calls the API of [http://bitcoincharts.com/](http://bitcoincharts.com/) once a day for weighted Bitcoin prices in the last 24 hours in Euro and US Dollar.
-
-Data is stored in an SQLite database, and Scraperwiki offers a JSON API for querying the database.
+This example gets the daily trading prices of Bitcoin. In its current implementation, it takes the data from [Bitcoin Average](https://bitcoinaverage.com/api), and translates the data from csv to JSON.
 
 ![The patch](https://raw.github.com/residuum/PuRestJson/master/manual/bitcoin-full.png)
 
-The query in this example:
-
-    select 
-        strftime('%Y-%m-%d',
-            datetime(DATE, 'unixepoch')) as DAY,
-    	cast(USD as real) as USD,
-        cast(EUR as real) as EUR
-    from swdata
-    order by DATE
-
-After designing the data online, we query the webservice with a GET request using `[rest]`.
-
-The data then looks something like this:
+The data from the script on the website looks something like this:
 
     [
-		{"DAY": "2011-09-30", "USD": 4.8743, "EUR": 3.7406}, 
-		{"DAY": "2011-10-01", "USD": 5.0825, "EUR": 3.8489}, 
-		{"DAY": "2011-10-03", "USD": 4.985, "EUR": 3.8434}, 
-		{"DAY": "2011-10-04", "USD": 4.9573, "EUR": 3.7857}
+        {"DAY":"2010-07-17","USD":0.05,"VOLUME":20},
+        {"DAY":"2010-07-18","USD":0.07,"VOLUME":75.01},
+        {"DAY":"2010-07-19","USD":0.09,"VOLUME":574},
+        {"DAY":"2010-07-20","USD":0.08,"VOLUME":262}
 	]
 
 When the data is received, the returned value is fed into `[json-decode]`. As the symbol atom from `[rest]` will be a JSON array, we will get messages for each JSON object on the left outlet followed by a bang on the right outlet. 
 
 A sequence of messages for an object looks like this:
 
-    list DAY 2012-01-05
-    list USD 5.39
-    list EUR 4.06
+    list DAY 2012-09-22
+    list USD 12.2
+    list VOLUME 16883.95
 
 ## Processing the Data
 This section discusses the operations in the subpatch `[pd process-data]`.

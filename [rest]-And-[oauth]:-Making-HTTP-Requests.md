@@ -7,7 +7,7 @@ The library contains two distinct objects for RESTful web requests, `[rest]` and
 ## Common Functionality
 Both `[rest]` and `[oauth]` can be initialized with a base URL and additional parameters either as creation arguments or using the `[init(` message.
 
-Both objects can issue GET, POST, PUT, DELETE, HEAD, PATCH, OPTIONS and TRACE requests.
+Both objects can issue GET, POST, PUT, DELETE, HEAD, PATCH, OPTIONS, and TRACE requests.
 
 After a successful HTTP request (HTTP stati with a numerical value of at least 200 and less than 300), both objects will output the message body on the left outlet, followed by a `bang` on the right outlet. HTTP redirects by stati 301 and 302 are followed by the objects.
 
@@ -38,6 +38,22 @@ Some webservices return different values for different `Accept:` HTTP headers. I
 
 Github requires a `User-Agent:` HTTP header to return value. You can use `[header User-Agent: My User Agent(` to set the value.
 
+### Disabling Checking TLS Certificates
+If the server uses a self-signed TLS certificate or the certificate authority (CA) is not recognised by your setup, an SSL secured request will fail with an error message of `SSL peer certificate or SSH remote key was not OK` and a `51 SSL peer certificate or SSH remote key was not OK` on the right outlet. To disable checking for valid certificates, use a message of `[sslcheck 0(`. You can reenable the check with `[sslcheck 1(`
+
+**Caveat:**
+
+Before doing that, [you should be aware of the risks](http://pic.dhe.ibm.com/infocenter/wmqv7/v7r1/topic/com.ibm.mq.doc/sy10670_.htm).
+
+### Using Proxies
+You can configure the usage of a proxy with `[proxy(`. This message takes 0, 1 or 3 parameters. Use one parameter to set the URL of the proxy including protocol and port number. If your proxy needs username and passwortd, then add those as second and third additional parameter. To clear the proxy settings, use an empty `[proxy(` message.
+
+**Examples:**
+
+`[proxy http://127.0.0.1:1234(` will set the proxy without username and password.
+
+`[proxy socks5://127.0.0.1:2050 me mysecret(` will set the proxy using username `me` and password `mysecret`.
+
 ### Downloading to File
 The `[file(` message with an additional parameter will set the path to a file, where the downloaded content will be stored. This will not check immediately, if the file is writable, as this property in the file system may change any time.
 
@@ -47,20 +63,13 @@ The right outlet of `[rest]` and `[oauth]` will output the same values as with a
 
 To clear the download location, use a `[file(` message without a parameter.
 
-### Disabling Checking TLS Certificates
-If the server uses a self-signed TLS certificate or the certificate authority (CA) is not recognised by your setup, an SSL secured request will fail with an error message of `SSL peer certificate or SSH remote key was not OK` and a `51 SSL peer certificate or SSH remote key was not OK` on the right outlet. To disable checking for valid certificates, use a message of `[sslcheck 0(`. You can reenable the check with `[sslcheck 1(`
-
-**Caveat:**
-
-Before doing that, [you should be aware of the risks](http://pic.dhe.ibm.com/infocenter/wmqv7/v7r1/topic/com.ibm.mq.doc/sy10670_.htm).
-
 ### Consuming Streaming API
 If a service returns its data with a streaming API, you can output the data whenever a chunk is received. To set the mode to streaming, send a message `[mode stream(` to the object. To return to the standard blocking mode, send `[mode block(` to the object. The mode can be set during processing of a request.
 
 This is useful for webservices that keep connections open and send data on events, e.g. Twitter streaming API.
 
 ## `[rest]`: HTTP Requests
-`[rest]` accepts the following HTTP verbs: GET, POST, PUT, DELETE, HEAD, PATCH, TRACE and OPTIONS. The messages corresponding to the requests are `[GET(`, `[POST(`, `[PUT(`, `[DELETE(`, `[HEAD(`, `[PATCH(`, `[TRACE(` and `[OPTIONS(`, and these messages need at least one additional parameter, the URL of the requests. If you have set a base URL, the URL is concatenated with the base URL.
+`[rest]` accepts the following HTTP verbs: GET, POST, PUT, DELETE, HEAD, PATCH, TRACE, and OPTIONS. The messages corresponding to the requests are `[GET(`, `[POST(`, `[PUT(`, `[DELETE(`, `[HEAD(`, `[PATCH(`, `[TRACE(`, and `[OPTIONS(`, and these messages need at least one additional parameter, the URL of the requests. If you have set a base URL, the URL is concatenated with the base URL.
 
 **Examples:**
 
@@ -119,7 +128,7 @@ If you initialize `[rest]` with 4 parameters, then the object will try to log in
 Only the first returned cookie will be used, and only one value at a time will be saved. The parameters for sending the username and password to the server cannot be renamed. This works e.g. for CouchDB logins.
 
 ## `[oauth]`: OAuth 1.0 Requests
-`[oauth]` accepts the following HTTP verbs: GET, POST, PUT, DELETE, HEAD, PATCH, TRACE and OPTIONS. The messages corresponding to the requests are `[GET(`, `[POST(`, `[PUT(`, `[DELETE(`, `[HEAD(`, `[PATCH(`, `[TRACE(` and `[OPTIONS(`, and these messages need at least one additional parameter, the URL of the requests relative to the base URL.
+`[oauth]` accepts the following HTTP verbs: GET, POST, PUT, DELETE, HEAD, PATCH, TRACE, and OPTIONS. The messages corresponding to the requests are `[GET(`, `[POST(`, `[PUT(`, `[DELETE(`, `[HEAD(`, `[PATCH(`, `[TRACE(`, and `[OPTIONS(`, and these messages need at least one additional parameter, the URL of the requests relative to the base URL.
 
 **Examples:**
 

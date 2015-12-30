@@ -20,7 +20,7 @@ To use the definitions from [json.org](http://json.org/) this leads to the follo
 As you can infer from the table, values of `true`, `false`, or `null` cannot be constructed by ` [json-encode]`, but can be read by the objects. A value of null yields a Pd value of an empty symbol.
 
 ## `[json-decode]`
-Feeding a symbol or list to `[json-decode]` will parse the values and generate an output. If you use a list, then all elements of the list will be converted to symbols and concatenated using a space as separator, so `symbol my value` will generate the same output as `my value`.
+Feeding a symbol or list to `[json-decode]` will parse the values and generate an output. If you use a list, then all elements of the list will be converted to symbols and concatenated using a space as separator, so `symbol my value` will generate the same output as `list my value`.
 
 You must feed exactly one valid JSON object or array of objects as a symbol or list message to `[json-decode]`. Any other correct JSON data cannot be interpreted by the `[json-decode]`.
 
@@ -78,7 +78,7 @@ Output:
 ### Some hints for data processing
 - Use `list trim` from list-abs for trimming the list selector off the output and then use `[route]` for the data. If you want to create new lists, feed them into `[pack]`.
 - If you process an array of same object types, use the approach above and store the values in a FIFO buffer, e. g. `[fifop]` from zexy or `[list-fifo]` from list-abs.
-- Do not expect JSON data to be ordered: `{"id": 1, "name: "my name"}` and `{"name": "my name", "id": 1}` are in fact the same object. Use `[pack]` and the `bang` from the right outlet to create your own lists.
+- Do not expect JSON data to be ordered: `{"id": 1, "name: "my name"}` and `{"name": "my name", "id": 1}` are in fact the same object. Use an empty first inlet of `[pack]` and the `bang` from the right outlet to create your own lists.
 
 ## `[json-encode]`
 
@@ -107,7 +107,7 @@ Adding a value with an already stored key will result in overwriting the existin
 - `[add key first second third(` will store `{"key":"first second third"}`.
 - `[add key {"first":"second third"}(` will store `{"key":{first: "second third"}}`.
 
-`[array(` will add data to an array with the name of the key. The members of the array will be sorted in the specified order. If a value with the same key exists, that already exists, but was stored with `[add(`, the value will be discarded. A new `[add(` message with the same key will discard the stored array.
+`[array(` will add data to an array with the name of the key. The members of the array will be sorted in the specified order. If a value with the same key exists, but was stored with `[add(`, the value will be discarded. A new `[add(` message with the same key will discard the stored array.
 
 **Example:**
 
@@ -117,6 +117,6 @@ Adding a value with an already stored key will result in overwriting the existin
 1. `[add id 4(` => `{"id": 4}`.
 
 ### Outputting And Clearing Data
-Issuing a `[bang(` message to `[json-encode]` will output the JSON object as string on its only outlet. If no data is stored, an empty symbol is sent.
+Issuing a `[bang(` message to `[json-encode]` will output the JSON object as a string on its only outlet. If no data is stored, an empty symbol is sent.
 
 You can clear the stored object with the `[clear(` method. 

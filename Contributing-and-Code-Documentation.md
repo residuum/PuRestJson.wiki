@@ -34,11 +34,11 @@ In this library file, Pd looks for a setup function according, depending on the 
 * If the name can be converted to a C symbol, then the setup function must be the object name suffixed with `_setup`. So the function for creating `[urlparams]` must be called `urlparams_setup`.
 
 ### Names of Other Exported Functions
-Throughout the code, the following conventions are used. If an object has a hyphen (`-`) in its name, then this is replaced by an underscore (`_`)
+If an object has a hyphen (`-`) in its name, then this is replaced by an underscore (`_`)
 * Creation functions: `<OBJECT>_new`, e.g. `rest_new`.
 * Destruction functions: `<OBJECT>_free`, e.g. `rest_free`. Not every object needs to clean up on destruction, do not create this function then.
 * Generic message functions: If the function should be called based on the type of content, then the corresponding function is `<OBJECT>_<TYPE>`, e.g. `json_decode_symbol`, `json_encode_bang`.
-* HTTP request messages `[GET(`, `[POST(`, `[PUT(`, and `[DELETE(`: `<OBJECT>_command`, e.g. `[GET(` on `[rest]` calls `rest_command`.
+* HTTP request messages `[GET(`, `[POST(`, `[PUT(`, `[DELETE(`, `[HEAD(`, `[PATCH(`, `[TRACE(`, and `[OPTIONS(`: `<OBJECT>_command`, e.g. `[GET(` on `[rest]` calls `rest_command`.
 * Message functions: Every `[MESSAGE(` for the object has a corresponding function `<OBJECT>_<MESSAGE>`, e.g. `[cancel(` on `[oauth]` calls the function `oauth_cancel`.
 
 ### Names of Static Functions
@@ -50,7 +50,7 @@ Static functions are prefixed with the name of the corresponding file without th
 * `urlparams.c` => `urlp_`
 
 ### Content of Included Files
-All .c files that do not have a matching .h file contain only static functions and are `#include`d in files defining the objects. They have the following properties:
+All .c files that do not have a matching .h file contain only static functions and are `#include`d in files defining the objects. These source files are in subfolder `src/inc/`. They have the following properties:
 
 #### ctw.c
 ctw is short for **c**url **t**hread **w**rapper. As the name suggests, it contain functions for using threading for making requests with libcurl. 
