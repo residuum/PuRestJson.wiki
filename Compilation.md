@@ -19,7 +19,7 @@ PuREST JSON is configured to build on [Travis CI](https://travis-ci.org/residuum
 ## Linux
 As a guideline, look at the `linux64_*` scripts in the `travis-build` folder, as the `linux32_*` scripts are used to build 32 bit i386 packages on a 64 bit amd64 system.
 
-1. You need build-essentials, header files for puredata, libjson0, libcurl4, liboauth. If you have Debian or a derivative (e.g. Ubuntu, Linux Mint), you can install the build utils and needed headers with `apt-get install build-essentials puredata-dev libjson0-dev libcurl4-openssl-dev liboauth-dev`. If you are not root, prefix the command with `sudo`.
+1. You need build-essentials, header files for puredata, libjson-c, libcurl4, liboauth. If you have Debian or a derivative (e.g. Ubuntu, Linux Mint), you can install the build utils and needed headers with `apt-get install build-essentials puredata-dev libjson-c-dev libcurl4-nss-dev liboauth-dev`. If you are not root, prefix the command with `sudo`.
 2. Drop the sources in a directory and run `make`. You will get files with a suffix of pd_linux for each object (json-decode.pd_linux, json-encode.pd_linux, rest.pd_linux, oauth.pd_linux). These are needed to use the library.
 
 ### Building for Different Architectures
