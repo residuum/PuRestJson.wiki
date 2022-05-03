@@ -8,8 +8,8 @@ If you have gotten the source code from git, you will first have to init the [ut
 
 The manual is generated from the [Github wiki](https://github.com/residuum/PuRestJson/wiki). To generate it as well, a copy of the wiki is necessary (get it via `git clone https://github.com/residuum/PuRestJson.wiki.git`). The python script is called `create_manual.py` and needs [grip](https://github.com/joeyespo/grip) and [BeautifulSoup](https://pypi.python.org/pypi/BeautifulSoup). Install those via `pip install grip beautifulsoup lxml`.
 
-## Travis Builds - General Information
-PuREST JSON is configured to build on [Travis CI](https://travis-ci.org/residuum/PuRestJson). The bash scripts in the folder `travis-build` may serve as secondary documentation for building:
+## Circle CI Builds - General Information
+PuREST JSON is configured to build on [Circle CI](https://app.circleci.com/pipelines/github/residuum/PuRestJson). The bash scripts in the folder `circleci-scripts` may serve as secondary documentation for building:
 
 - `*_before_install.sh` sets up the build environment 
 - `*_script.sh` is the command to build the binaries
@@ -17,7 +17,7 @@ PuREST JSON is configured to build on [Travis CI](https://travis-ci.org/residuum
 - `upload.sh` uploads the resulting package to my personal ownCloud instance
 
 ## Linux
-As a guideline, look at the `linux64_*` scripts in the `travis-build` folder, as the `linux32_*` scripts are used to build 32 bit i386 packages on a 64 bit amd64 system.
+As a guideline, look at the scripts in the `circleci-scripts/linux64` folder, as the scripts in forder `linux32` are used to build 32 bit i386 packages on a 64 bit amd64 system.
 
 1. You need build-essentials, header files for puredata, libjson-c, libcurl4, liboauth. If you have Debian or a derivative (e.g. Ubuntu, Linux Mint), you can install the build utils and needed headers with `apt-get install build-essential puredata-dev libjson-c-dev libcurl4-openssl-dev liboauth-dev`. If you are not root, prefix the command with `sudo`.
 2. Drop the sources in a directory and run `make`. You will get files with a suffix of pd_linux for each object (json-decode.pd_linux, json-encode.pd_linux, rest.pd_linux, oauth.pd_linux). These are needed to use the library.
@@ -52,6 +52,8 @@ Building for different architectures is possible. I will outline a way to do it 
 This is possible, but I have given up on it, and only cross-compile the library with MXE.
 
 ## Compilation on Mac OS X
+As a guideline, look at the scripts in the `circleci-scripts/osx` folder.
+
 1. Install [XCode](https://developer.apple.com/xcode/), and [install the command line tools](http://stackoverflow.com/a/9353468/124983) to get `gcc` and `otool`.
 2. Install [Homebrew](http://brew.sh/) to later install the dependencies.
 3. Install dependencies via Homebrew:
@@ -67,6 +69,8 @@ This is possible, but I have given up on it, and only cross-compile the library 
 2. On the system that runs Pd, you will need SSL certificates to verify the signatures. You can [download certificates in PEM format from cURL website](http://curl.haxx.se/docs/caextract.html). Copy the file `cacert.pem` in the same directory as rest.pd_darwin and oauth.pd_darwin, as the library expects the file to reside there.
 
 ## Cross-compilation for Windows on UNIX-like systems (Linux / *BSD / Mac OS X) with MXE
+As a guideline, look at the scripts in the `circleci-scripts/windows` folder.
+
 1. Get the development version of MXE from [their Github repository](https://github.com/mxe/mxe) and setup MXE, so that the cross compilation tools are in your PATH environmental variable.
 2. Build the required libraries by running `make curl json-c liboauth pthreads`.
 3. Download the Windows version of Pd and unzip it in a folder. You should have the following structure of files:
