@@ -11,9 +11,9 @@ The manual is generated from the [Github wiki](https://github.com/residuum/PuRes
 ## Circle CI Builds - General Information
 PuREST JSON is configured to build on [Circle CI](https://app.circleci.com/pipelines/github/residuum/PuRestJson). The bash scripts in the folder `circleci-scripts` may serve as secondary documentation for building:
 
-- `*_before_install.sh` sets up the build environment 
-- `*_script.sh` is the command to build the binaries
-- `*_pack.sh` generates the manual and creates deken packages
+- `*/before_install.sh` sets up the build environment 
+- `*/script.sh` is the command to build the binaries
+- `*/pack.sh` generates the manual and creates deken packages
 - `upload.sh` uploads the resulting package to my personal ownCloud instance
 
 ## Linux
