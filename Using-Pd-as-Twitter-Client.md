@@ -91,19 +91,19 @@ This section discusses the subpatch `[pd data-transform]`.
 
 ![Transforming the JSON data](https://raw.github.com/residuum/PuRestJson/master/manual/twitter-json.png)
 
-We first feed the output of `[oauth]` to the first instance of `[json-decode]`. This will generate a sequence of lists on the left output. After removing the list keyword using `[list trim]`, we can select only the symbol following the `statuses` beginning. This contains the status data.
+We first feed the output of `[oauth]` to the first instance of `[json-decode]`. This will generate a sequence of lists on the middle output. After removing the list keyword using `[list trim]`, we can select only the symbol following the `statuses` beginning. This contains the status data.
 
 Using the second `[json-decode]` we decode the statuses. This is a JSON array, so we get a sequence of several objects that are decoded. We strip off the list keyword, and route our status members `text` and `user`. `user` is a JSON object itself, so we need another instance of `[json-decode]` to get `name` and `screen_name` from the object. As the output may contain spaces, instances of `[list2symbol]` or `[l2s]` from zexy are used to generate correct symbols.
 
-We pack these objects while not using the first inlet of `[pack]` for data. This gets connected to the right outlet of the second `[json-decode]`, so that after each array of the `statuses` array something like the following list is sent to the left outlet of the subpatch:
+We pack these objects while not using the first inlet of `[pack]` for data. This gets connected to the left outlet of the second `[json-decode]`, so that after each array of the `statuses` array something like the following list is sent to the right outlet of the subpatch:
 
     0 #Puredata\ is\ Turing\ complete!\ Yay Joe\ Doe joedoe1
 
 Beware: `\` is the escape character in Pd, so that the space following it is not a separator between two atoms but part of the symbol. This translates to: The user `Joe Doe` with the Twitter handle `joedoe1` has tweeted `#Puredata is Turing complete! Yay`.
 
-After everything is analysed, the first `[json-decode]` is done and outputs a bang on its right outlet, which is connected to the right outlet of the subpatch.
+After everything is analysed, the first `[json-decode]` is done and outputs a bang on its left outlet, which is connected to the left outlet of the subpatch.
 
-Directly after the subpatch, `[fifop]` from zexy is used to store all lists of atoms. Using the bang from the right outlet of the subpatch, we can retrieve the first list and process it, beginning with `[unpack]`ing the list. Notice, that the first outlet is discarded, as this contains always `0`.
+Directly after the subpatch, `[fifop]` from zexy is used to store all lists of atoms. Using the bang from the left outlet of the subpatch, we can retrieve the first list and process it, beginning with `[unpack]`ing the list. Notice, that the first outlet is discarded, as this contains always `0`.
 
 ### Sonifying the Data
 This is just a rough sketch of what else is going on in the patch.

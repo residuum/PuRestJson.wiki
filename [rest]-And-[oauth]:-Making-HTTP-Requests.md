@@ -5,17 +5,14 @@ The library contains two distinct objects for RESTful web requests, `[rest]` and
 `[oauth]` is used for [OAuth 1.0](http://tools.ietf.org/html/rfc5849) requests, and can issue `GET`, `POST`, `PUT`, `DELETE`, `HEAD`, `PATCH`, `OPTIONS` and `TRACE`. 
 
 ## Common Functionality
+
+Both objects have three outlet, with the middle outlet outputting the content of the HTTP request, the left outlet outputs a `bang` after a successful operation, and the right outlet is used for error handling.
+
 Both `[rest]` and `[oauth]` can be initialized with a base URL and additional parameters either as creation arguments or using the `[init(` message.
 
 Both objects can issue GET, POST, PUT, DELETE, HEAD, PATCH, OPTIONS, and TRACE requests.
 
-After a successful HTTP request (HTTP stati with a numerical value of at least 200 and less than 300), both objects will output the message body on the left outlet, followed by a `bang` on the right outlet. HTTP redirects by stati 301 and 302 are followed by the objects.
-
-If the HTTP result is not successful as defined above, then the right outlet will output a float with the HTTP error code, and on the console the HTTP status will be output as an error message, e.g. `HTTP error while performing request: 404` on console, `404` on right outlet.
-
-If there is an error during the HTTP request (timeout, DNS problems), then the right outlet will output a list with the cURL error code and the message, while additionally outputting the message on the console, e.g. `Error while performing request: Timeout was reached` on console, `28 Timeout was reached` on right outlet.
-
-With this information you can distinguish a HTTP error from a cURL error, and react accordingly.
+After a successful HTTP request (HTTP stati with a numerical value of at least 200 and less than 300), both objects will output the message body on the middle outlet, followed by a `bang` on the left outlet. HTTP redirects by stati 301 and 302 are followed by the objects.
 
 ### Setting HTTP Timeout And Cancelling Requests
 Using the `[timeout(` message, you can set and clear the timeout to wait for a response from the object. Issuing the message with a numerical value will set the timeout to the value in milliseconds, the message without any parameter will clear the value, and the object will wait for a response infinitely.
@@ -46,7 +43,7 @@ If the server uses a self-signed TLS certificate or the certificate authority (C
 Before doing that, [you should be aware of the risks](http://pic.dhe.ibm.com/infocenter/wmqv7/v7r1/topic/com.ibm.mq.doc/sy10670_.htm).
 
 ### Using Proxies
-You can configure the usage of a proxy with `[proxy(`. This message takes 0, 1 or 3 parameters. Use one parameter to set the URL of the proxy including protocol and port number. If your proxy needs username and passwortd, then add those as second and third additional parameter. To clear the proxy settings, use an empty `[proxy(` message.
+You can configure the usage of a proxy with `[proxy(`. This message takes 0, 1 or 3 parameters. Use one parameter to set the URL of the proxy including protocol and port number. If your proxy needs username and password, then add those as second and third additional parameter. To clear the proxy settings, use an empty `[proxy(` message.
 
 **Examples:**
 
@@ -57,9 +54,9 @@ You can configure the usage of a proxy with `[proxy(`. This message takes 0, 1 o
 ### Downloading to File
 The `[file(` message with an additional parameter will set the path to a file, where the downloaded content will be stored. This will not check immediately, if the file is writable, as this property in the file system may change any time.
 
-If a file path is set, then a successful download will not be output on the left outlet, but will be written to that location. If that location is not writable to Pd, then the content will generate output on the left outlet regardless, and post a message to the console.
+If a file path is set, then a successful download will not be output on the middle outlet, but will be written to that location. If that location is not writable to Pd, then the content will generate output on the middle outlet regardless, and post a message to the console.
 
-The right outlet of `[rest]` and `[oauth]` will output the same values as with a other HTTP request.
+The left and right outlet of `[rest]` and `[oauth]` will output the same values as with a other HTTP request.
 
 To clear the download location, use a `[file(` message without a parameter.
 
@@ -67,6 +64,14 @@ To clear the download location, use a `[file(` message without a parameter.
 If a service returns its data with a streaming API, you can output the data whenever a chunk is received. To set the mode to streaming, send a message `[mode stream(` to the object. To return to the standard blocking mode, send `[mode block(` to the object. The mode can be set during processing of a request.
 
 This is useful for webservices that keep connections open and send data on events, e.g. Twitter streaming API.
+
+### Error handling
+
+If the HTTP result is not successful as defined above, then the right outlet will output a float with the HTTP error code, and on the console the HTTP status will be output as an error message, e.g. `HTTP error while performing request: 404` on console, `404` on right outlet.
+
+If there is an error during the HTTP request (timeout, DNS problems), then the right outlet will output a list with the cURL error code and the message, while additionally outputting the message on the console, e.g. `Error while performing request: Timeout was reached` on console, `28 Timeout was reached` on right outlet.
+
+With this information you can distinguish a HTTP error from a cURL error, and react accordingly.
 
 ## `[rest]`: HTTP Requests
 `[rest]` accepts the following HTTP verbs: GET, POST, PUT, DELETE, HEAD, PATCH, TRACE, and OPTIONS. The messages corresponding to the requests are `[GET(`, `[POST(`, `[PUT(`, `[DELETE(`, `[HEAD(`, `[PATCH(`, `[TRACE(`, and `[OPTIONS(`, and these messages need at least one additional parameter, the URL of the requests. If you have set a base URL, the URL is concatenated with the base URL.

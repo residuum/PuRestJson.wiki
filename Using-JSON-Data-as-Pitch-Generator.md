@@ -18,7 +18,7 @@ The data from the script on the website looks something like this:
         {"DAY":"2010-07-20","USD":0.08,"VOLUME":262}
 	]
 
-When the data is received, the returned value is fed into `[json-decode]`. As the symbol atom from `[rest]` will be a JSON array, we will get messages for each JSON object on the left outlet followed by a bang on the right outlet. 
+When the data is received, the returned value is fed into `[json-decode]`. As the symbol atom from `[rest]` will be a JSON array, we will get messages for each JSON object on the middle outlet followed by a bang on the left outlet. 
 
 A sequence of messages for an object looks like this:
 
@@ -33,7 +33,7 @@ This section discusses the operations in the subpatch `[pd process-data]`.
 
 In this subpatch, the incoming lists from `[json-decode]` are taken and packed into one list for each JSON object in the array.
 
-First, we remove the `list` prefix from each message, then pack those messages, and use the bang message from the right outlet of `[json-decode]` that is emitted after each decoded array member to trigger the output of `[pack]`. The transformed message for each JSON object then looks like:
+First, we remove the `list` prefix from each message, then pack those messages, and use the bang message from the left outlet of `[json-decode]` that is emitted after each decoded array member to trigger the output of `[pack]`. The transformed message for each JSON object then looks like:
 
     0 4.8743 2011-09-30
 

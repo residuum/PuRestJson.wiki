@@ -13,6 +13,7 @@ To use the definitions from [json.org](http://json.org/) this leads to the follo
 <tr><td>object</td><td>see below</td><td>{"key": "value"}</td><td></td><tr>
 <tr><td>array</td><td>see below</td><td>[{"key": "value"}, {"other key": "other value"}]</td><td></td><tr>
 <tr><td>boolean</td><td>float</td><td>true</td><td>1</td><tr>
+<tr><td>boolean</td><td>float</td><td>false</td><td>0</td><tr>
 <tr><td>null</td><td>symbol</td><td>null</td><td>symbol</td><tr>
 </tbody>
 </table>
@@ -25,9 +26,9 @@ Feeding a symbol or list to `[json-decode]` will parse the values and generate a
 You must feed exactly one valid JSON object or array of objects as a symbol or list message to `[json-decode]`. Any other correct JSON data cannot be interpreted by the `[json-decode]`.
 
 ### Output of a JSON object
-JSON objects are interpreted by `[json-decode]` as key value stores. Each key/value pair outputs a list on the left outlet, where the key is always converted to a symbol, while the value is converted according to the table above. Arrays and objects are converted to their string representation again and then output as a symbol.
+JSON objects are interpreted by `[json-decode]` as key value stores. Each key/value pair outputs a list on the middle outlet, where the key is always converted to a symbol, while the value is converted according to the table above. Arrays and objects are converted to their string representation again and then output as a symbol.
 
-After all key/value are sent to the left outlet, a `bang` is emitted from the right outlet.
+After all key/value are sent to the middle outlet, a `bang` is emitted from the left outlet.
 
 **Example:**
 
@@ -44,16 +45,16 @@ JSON string:
 
 Output:
 
-1. left: `list id 1`
-1. left: `list active 1`
-1. left: `list obsolete 0`
-1. left: `list name PuREST JSON`
-1. left: `list objects ["json-decode"\, "json-encode"\, "urlparams"\, "rest"\, "oauth"]`
-1. left: `list author {"name": "me"\, "age": "none of your business"}`
-1. right: `bang`
+1. middle: `list id 1`
+1. middle: `list active 1`
+1. middle: `list obsolete 0`
+1. middle: `list name PuREST JSON`
+1. middle: `list objects ["json-decode"\, "json-encode"\, "urlparams"\, "rest"\, "oauth"]`
+1. middle: `list author {"name": "me"\, "age": "none of your business"}`
+1. left: `bang`
 
 ### Output of an Array of JSON objects
-An array generates the same output as a series of JSON objects, including `bang` messages on the right outlet.
+An array generates the same output as a series of JSON objects, including `bang` messages on the left outlet.
 
 **Example:**
 
@@ -67,18 +68,22 @@ JSON string:
 
 Output:
 
-1. left: `list key value`
-1. left: `list id 1`
-1. right: `bang`
-1. left: `list id 2`
-1. right: `bang`
-1. left: `list id 3`
-1. right: `bang`
+1. middle: `list key value`
+1. middle: `list id 1`
+1. left: `bang`
+1. middle: `list id 2`
+1. left: `bang`
+1. middle: `list id 3`
+1. left: `bang`
+
+### Error handling
+
+If the string fed into `[json-decode]` cannot be converted into a valid JSON object, then Pd will write an error to the console, and the right outlet will output a bang. Use that for error handling.
 
 ### Some hints for data processing
 - Use `list trim` from list-abs for trimming the list selector off the output and then use `[route]` for the data. If you want to create new lists, feed them into `[pack]`.
 - If you process an array of same object types, use the approach above and store the values in a FIFO buffer, e. g. `[fifop]` from zexy or `[list-fifo]` from list-abs.
-- Do not expect JSON data to be ordered: `{"id": 1, "name: "my name"}` and `{"name": "my name", "id": 1}` are in fact the same object. Use an empty first inlet of `[pack]` and the `bang` from the right outlet to create your own lists.
+- Do not expect JSON data to be ordered: `{"id": 1, "name: "my name"}` and `{"name": "my name", "id": 1}` are in fact the same object. Use an empty first inlet of `[pack]` and the `bang` from the left outlet to create your own lists.
 
 ## `[json-encode]`
 
