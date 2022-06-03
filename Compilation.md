@@ -2,6 +2,8 @@ Compilation should be working on Linux, Windows with MinGW and Mac OS X. You wil
 
 The package build script uses the Makefile template from  [pd-lib-builder](https://github.com/pure-data/pd-lib-builder).
 
+To enable multi-instance support, add `multi=true` to the make command.
+
 When you use static versions of libcurl, i.e. on Windows and Mac OS X, you will need the file [cacert.pem from the libcurl website](http://curl.haxx.se/docs/caextract.html). Put the downloaded file in the directory of PuREST JSON.
 
 If you have gotten the source code from git, you will first have to init the [uthash](http://troydhanson.github.io/uthash/) and pd-lib-builder submodule by running `git submodule update --init`.
