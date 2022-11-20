@@ -5,54 +5,53 @@ In this tutorial, I will use the following notation:
 * `[my own message(`: a message with the content "my own message".
 
 ## Getting the Data
-This example gets the daily trading prices of Bitcoin. In its current implementation, it takes the data from [Bitcoin Average](https://bitcoinaverage.com/api), and translates the data from csv to JSON.
+This example gets the conversion rates between US Dollar und Euro from the [European central bank](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/usd.xml), which on the server is converted from XML to JSON.
 
-![The patch](https://raw.github.com/residuum/PuRestJson/master/manual/bitcoin-full.png)
+![The patch](https://raw.github.com/residuum/PuRestJson/master/manual/currency-full.png)
 
 The data from the script on the website looks something like this:
 
     [
-        {"DAY":"2010-07-17","USD":0.05,"VOLUME":20},
-        {"DAY":"2010-07-18","USD":0.07,"VOLUME":75.01},
-        {"DAY":"2010-07-19","USD":0.09,"VOLUME":574},
-        {"DAY":"2010-07-20","USD":0.08,"VOLUME":262}
+        {"day":"1999-01-04","rate":1.1789},
+        {"day":"1999-01-05","rate":1.179},
+        {"day":"1999-01-06","rate":1.1743},
+        {"day":"1999-01-07","rate":1.1632}
 	]
 
 When the data is received, the returned value is fed into `[json-decode]`. As the symbol atom from `[rest]` will be a JSON array, we will get messages for each JSON object on the middle outlet followed by a bang on the left outlet. 
 
 A sequence of messages for an object looks like this:
 
-    list DAY 2012-09-22
-    list USD 12.2
-    list VOLUME 16883.95
+    list day 1999-01-04
+    list rate 1.1789
 
-## Processing the Data
-This section discusses the operations in the subpatch `[pd process-data]`.
+## Storing the Data
+This section discusses the operations in the subpatch `[pd store-data]`.
 
-![pd process-data](https://raw.github.com/residuum/PuRestJson/master/manual/bitcoin-data-processing.png)
+![pd process-data](https://raw.github.com/residuum/PuRestJson/master/manual/currency-data-processing.png)
 
 In this subpatch, the incoming lists from `[json-decode]` are taken and packed into one list for each JSON object in the array.
 
 First, we remove the `list` prefix from each message, then pack those messages, and use the bang message from the left outlet of `[json-decode]` that is emitted after each decoded array member to trigger the output of `[pack]`. The transformed message for each JSON object then looks like:
 
-    0 4.8743 2011-09-30
+    0 1999-01-04 1.1789
 
-Each output from put starts with a `0`, as we only use the bang on the first inlet of `[pack]` to trigger the output. We also discard Euro rates and only care for US Dollar.
+Notes:
+- The date will not come out as a symbol. Conversion is done with a `[symbol]` object.
+- Each output from `[pack f s f]` starts with a `0`, as we only use the bang on the first inlet of `[pack]` to trigger the output.
 
-We then use `[fifop]` from zexy to store the values. This is [FIFO buffer](http://en.wikipedia.org/wiki/FIFO_%28computing_and_electronics%29#Computer_science), that advances on `bang`.
+We then use `[text]` to store the value. We use a very high number for the position `1e+15`, to ensure that new values are appended without a counter before.
 
-After the data is output from `[fifop]`, the list is unpacked and connected to seperate outlets. Note: We discard the leading `0`.
-
-## Stepping through each values
+## Sequencing the values
 This section discusses the operations in the subpatch `[pd stepper]`.
 
-![pd stepper](https://raw.github.com/residuum/PuRestJson/master/manual/bitcoin-stepper.png)
+![pd stepper](https://raw.github.com/residuum/PuRestJson/master/manual/currency-stepper.png)
 
-This subpatch starts a `[metro]` after all data is stored in the `[fifop]` inside `[pd process-data]`. When `[fifop]` is done, the `bang` from the right outlet of it is used to stop the `[metro]`.
+This subpatch starts a `[metro]` after all data is stored. This is basically just the sequencer example from the `[text]` help file.
 
 ## Generating sound
 Sound generation is the bottom part of the main patch.
 
-The exchange rate for Bitcoins vary widely, with values ranging from ca. 3 US$/Bitcoin to ca. 800 US$/Bitcoin. To make any sense of the exchange rates, and especially to get some short term variation in pitch change, scaling the data logarithmically makes sense.
+The exchange rates between US Dollar and Euro is varying very narrowly around 1. The value is multiplied by a fixed number and with an offset interpreted as MIDI notes, such that a change of 0.03 in the exchange rate will result in a change of the tone of 1 semitone. 
 
-Different data might benefit from other scaling methods, linear or exponential.
+Different data might benefit from other scaling methods, linear, logarithmic, exponential, or poynomial.

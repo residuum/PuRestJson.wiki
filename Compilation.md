@@ -4,9 +4,9 @@ The package build script uses the Makefile template from  [pd-lib-builder](https
 
 To enable multi-instance support, add `multi=true` to the make command.
 
-When you use static versions of libcurl, i.e. on Windows and Mac OS X, you will need the file [cacert.pem from the libcurl website](http://curl.haxx.se/docs/caextract.html). Put the downloaded file in the directory of PuREST JSON.
-
 If you have gotten the source code from git, you will first have to init the [uthash](http://troydhanson.github.io/uthash/) and pd-lib-builder submodule by running `git submodule update --init`.
+
+OS X and Linux build scripts do not include dependencies in the resulting pd_linux or pd_darwin files. For making a distributable version of the library, there is a collection of bash scripts for the different platforms.
 
 The manual is generated from the [Github wiki](https://github.com/residuum/PuRestJson/wiki). To generate it as well, a copy of the wiki is necessary (get it via `git clone https://github.com/residuum/PuRestJson.wiki.git`). The python script is called `create_manual.py` and needs [grip](https://github.com/joeyespo/grip) and [BeautifulSoup](https://pypi.python.org/pypi/BeautifulSoup). Install those via `pip install grip beautifulsoup lxml`.
 
@@ -19,10 +19,11 @@ PuREST JSON is configured to build on [Circle CI](https://app.circleci.com/pipel
 - `upload.sh` uploads the resulting package to my personal ownCloud instance
 
 ## Linux
-As a guideline, look at the scripts in the `circleci-scripts/linux64` folder, as the scripts in forder `linux32` are used to build 32 bit i386 packages on a 64 bit amd64 system.
+As a guideline, look at the scripts in the `circleci-scripts/linux-amd64` folder, as the scripts in forder `linux-i386` are used to build 32 bit i386 packages on a 64 bit amd64 system.
 
 1. You need build-essentials, header files for puredata, libjson-c, libcurl4, liboauth. If you have Debian or a derivative (e.g. Ubuntu, Linux Mint), you can install the build utils and needed headers with `apt-get install build-essential puredata-dev libjson-c-dev libcurl4-openssl-dev liboauth-dev`. If you are not root, prefix the command with `sudo`.
 2. Drop the sources in a directory and run `make`. You will get files with a suffix of pd_linux for each object (json-decode.pd_linux, json-encode.pd_linux, rest.pd_linux, oauth.pd_linux). These are needed to use the library.
+3. (optional) To create a distributable version, you have to install patchelf, e.g. `apt-get install patchelf`. Run `bash dependencies/linux.sh *.pdlinux`. This will copy dependencies to the current folder and rewrite linking information in the files to point to these dependencies.
 
 ### Building for Different Architectures
 Building for different architectures is possible. I will outline a way to do it on Debian based systems, e.g. Ubuntu.
@@ -50,6 +51,8 @@ Building for different architectures is possible. I will outline a way to do it 
  ```
     sudo chroot /tmp/buildroot bash -c "cd PuRestJson && make"
  ```
+6. (optional) To create a distributable version, you have to install patchelf, e.g. `sudo chroot /tmp/buildroot bash -c "apt-get install patchelf"`. Run `
+sudo chroot ${CHROOTDIR} bash -c "cd PuRestJson && bash ./dependencies/linux.sh *.pd_linux"`. This will copy dependencies to the /tmp/buildroot and rewrite linking information in the files to point to these dependencies.
 ## Windows with MinGW
 This is possible, but I have given up on it, and only cross-compile the library with MXE.
 
@@ -65,13 +68,10 @@ As a guideline, look at the scripts in the `circleci-scripts/osx` folder.
  ```
 4. Find the path to Pd.
 5. Drop the sources in a directory and run `make pdincludepath=/path/to/pd/Contents/Resources/src`
-
-### Make a distributable
-1. You are now able to use the library on a machine, if the dependencies are installed via Homebrew. To move the necessary dylibs to the current directory and change the links of the pd_darwin files, run `./osx_dependencies.sh`. This makes the whole folder distributable.
-2. On the system that runs Pd, you will need SSL certificates to verify the signatures. You can [download certificates in PEM format from cURL website](http://curl.haxx.se/docs/caextract.html). Copy the file `cacert.pem` in the same directory as rest.pd_darwin and oauth.pd_darwin, as the library expects the file to reside there.
+6. (optional) You are now able to use the library on a machine, if the dependencies are installed via Homebrew. To move the necessary dylibs to the current directory and change the links of the pd_darwin files, run `./dependencies/osx.sh`. This makes the whole folder distributable.
 
 ## Cross-compilation for Windows on UNIX-like systems (Linux / *BSD / Mac OS X) with MXE
-As a guideline, look at the scripts in the `circleci-scripts/windows` folder.
+As a guideline, look at the scripts in the `circleci-scripts/windows32` folder.
 
 1. Get the development version of MXE from [their Github repository](https://github.com/mxe/mxe) and setup MXE, so that the cross compilation tools are in your PATH environmental variable.
 2. Build the required libraries by running `make curl json-c liboauth pthreads`.
@@ -98,4 +98,3 @@ As a guideline, look at the scripts in the `circleci-scripts/windows` folder.
         "/usr/lib/mxe/usr/i686-w64-mingw32.static/include"' \
       ldflags='-L "/usr/lib/mxe/usr/i686-w64-mingw32.static/lib"'
  ```
-5. On the Windows system that runs Pd, you will need SSL certificates to verify the signatures. You can  [download certificates in PEM format from cURL website](http://curl.haxx.se/docs/caextract.html). Copy the file `cacert.pem` in the same directory as rest.dll and oauth.dll, as the library expects the file to reside there.
